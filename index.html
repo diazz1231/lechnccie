@@ -3,485 +3,508 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тренажёр · Лечебное дело</title>
+<meta name="theme-color" content="#07090A">
+<meta name="description" content="Тренажёр тестов НЦНЭ по лечебному делу: 662 вопроса, объяснения, умное повторение.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Лечебное дело">
+<title>Лечебное дело · НЦНЭ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#F6F4EF,#161512);--card:light-dark(#FFFFFF,#211F1B);--line:light-dark(#ECE6DA,#36332C);--ink:light-dark(#1C1B19,#F1EEE7);--mute:light-dark(#67625A,#ABA598);
---acc:light-dark(#2F5D50,#3D7865);--accd:light-dark(#1F4036,#26493C);--bar:light-dark(#3E8E6B,#5DB08A);--trk:light-dark(#EEE9DF,#2D2A25);--link:light-dark(#2F5D50,#8CC7AE);
---good:light-dark(#2E6B4E,#86D2A8);--goodbg:light-dark(#E3ECE7,#1C2D24);--goodb:light-dark(#2E7A4E,#4F9C74);--bad:light-dark(#A13F35,#F09C90);--badbg:light-dark(#F7E4E1,#3A221F);--badb:light-dark(#B24A3F,#C9665A);
---selbg:light-dark(#E4ECF5,#1E2633);--selb:light-dark(#3F6EA8,#7FA6DA);
---t1:light-dark(#E3ECE7,#1F2B25);--t1s:light-dark(#CBDBD2,#2C3D33);--t2:light-dark(#E4ECF5,#1E2530);--t2s:light-dark(#CCD9E9,#2B3544);--t3:light-dark(#F5EBDC,#2E271D);--t3s:light-dark(#E8D8BF,#3F3527);--t4:light-dark(#F7E4E1,#33211F);--t4s:light-dark(#EDCBC6,#46302C);--warn:light-dark(#F5E6D0,#3A2E1C);--warnt:light-dark(#7A4A10,#F0C58A)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--selb);outline-offset:2px}
-h1,h2,h3{margin:0;font-weight:900;line-height:1.15}
-.wrap{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 18px 110px;display:flex;flex-direction:column;gap:18px}
-.card{background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:22px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 18px;border-radius:18px;font-weight:900;font-size:17px;color:#fff;background:var(--acc);box-shadow:0 5px 0 var(--accd);transition:transform .08s,box-shadow .08s;width:100%}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accd)}
-.btn.w{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
-.btn.r{background:#B24A3F;box-shadow:0 5px 0 #8E3A31}.btn.g{background:#2E7A4E;box-shadow:0 5px 0 #1F5A38}
-.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.mute{color:var(--mute)}.small{font-size:14px}
-.track{height:12px;border-radius:10px;background:var(--trk);overflow:hidden}.track i{display:block;height:100%;border-radius:10px;background:var(--bar)}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:14px;font-weight:900}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#07090A;--tx:#F2F5F4;--sf:#121615;--sh:#111514;--g1:#171C1B;--g2:#0F1312;--g0:#0B0E0D;--sf2:#1C2321;--sf3:#232A28;--sf4:#1A1F1E;--sf5:#141918;--sf6:#0D1110;--nav:rgba(13,17,16,.96);--nav2:rgba(13,17,16,.97);--pill:rgba(20,25,24,.85);--ln2:rgba(255,255,255,.12);--ln:rgba(255,255,255,.1);--ln3:rgba(255,255,255,.09);--ln4:rgba(255,255,255,.08);--mu:#A7B0AD;--mu2:#8C9592;--mu3:#9AA3A0;--tx2:#DDE3E1;--tx3:#C9D0CE;--mu4:#5E6663;--mt:#6EE0B8;--rt:#F08A98;--at:#F0B060;--bt:#8FB0F5;--tg:#10241E;--tg2:#0F201B;--ta:#24180B;--tr:#2A1013;--tr2:#26100F;--tr3:#1E0D10;--tb:#0F1A2E;--tv:#1B1530;--tp:#2A1020;--ty:#2A2108;--ty2:#3A2E0C;--ty3:#3A2A0C;--bgr:#1F4A3C;--by:#6B5418;--br:#6A2A2E;--ba:#5E4119;--bb:#25407A;--bv:#3F3478;--bp:#6A2852;color-scheme:dark}
+html[data-theme=light]{--bg:#F0F4F3;--tx:#121816;--sf:#FFFFFF;--sh:#FFFFFF;--g1:#FFFFFF;--g2:#F6F8F7;--g0:#FFFFFF;--sf2:#EBF0EE;--sf3:#DFE6E3;--sf4:#EEF2F0;--sf5:#FFFFFF;--sf6:#F6F8F7;--nav:rgba(255,255,255,.96);--nav2:rgba(255,255,255,.97);--pill:rgba(255,255,255,.92);--ln2:rgba(0,0,0,.14);--ln:rgba(0,0,0,.11);--ln3:rgba(0,0,0,.1);--ln4:rgba(0,0,0,.08);--mu:#56625E;--mu2:#66726E;--mu3:#66726E;--tx2:#26302D;--tx3:#33403C;--mu4:#A2ACA8;--mt:#17805B;--rt:#B3384A;--at:#93600C;--bt:#2F55B0;--tg:#E0F3EA;--tg2:#E0F3EA;--ta:#FBEEDB;--tr:#FCE4E8;--tr2:#FCE4E8;--tr3:#FCE4E8;--tb:#E5EDFB;--tv:#EEE8FB;--tp:#FAE4F0;--ty:#FBF1D4;--ty2:#F5E4B6;--ty3:#F5E4B6;--bgr:#A3D6C1;--by:#E0C26F;--br:#ECB0BA;--ba:#E8C58E;--bb:#B1C6EE;--bv:#C9BCF0;--bp:#EAB2D1;color-scheme:light}
+.hero{position:relative;margin:-16px -20px 0;padding:16px 20px 18px;min-height:196px;border-radius:0 0 26px 26px;overflow:hidden}
+html[data-theme=light] .hero-img.d,html:not([data-theme=light]) .hero-img.l{display:none}
+html[data-theme=light] .theme-btn{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.1);color:#121816}
+.theme-btn{position:absolute;top:14px;right:16px;z-index:2;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:rgba(20,25,24,.6);border:1px solid rgba(255,255,255,.14);color:#F2F5F4;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;margin:0;text-align:left}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column}
+.scr{flex:1;display:flex;flex-direction:column;gap:14px;padding:16px 20px 110px;position:relative}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.glass{background:linear-gradient(160deg,var(--g1),var(--g2));border:1px solid var(--ln3);border-radius:22px}
+.muted{color:var(--mu)}
+.h1{margin:0;font-size:36px;line-height:1;font-weight:800;letter-spacing:-.8px}
+.h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px}
+.sec{font-size:19px;font-weight:800;margin-top:4px;display:flex;justify-content:space-between;align-items:baseline}
+.sec small{font-size:13px;font-weight:700;color:var(--mt)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:18px;background:var(--pill);border:1px solid var(--ln);font-size:13px;font-weight:700}
+.cta{display:flex;align-items:center;gap:14px;height:58px;border-radius:29px;background:linear-gradient(180deg,#7FE9C3,#4FC99D);box-shadow:0 0 26px rgba(95,211,169,.35);color:#06281C;padding:0 20px 0 24px;width:100%}
+.cta b{font-size:18px;font-weight:800;display:block}.cta span{font-size:13px;font-weight:600}
+.btn{height:54px;border-radius:27px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn.pri{background:linear-gradient(180deg,#7FE9C3,#4FC99D);color:#06281C;box-shadow:0 0 22px rgba(95,211,169,.3)}
+.btn.sec2{background:var(--sf5);border:1px solid var(--ln2);color:var(--tx)}
+.btn.red{background:linear-gradient(180deg,#E06373,#C9475A);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;border-radius:20px;padding:12px 12px 12px 14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tile .ib{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
+.tile b{font-size:16px;font-weight:800;display:block;line-height:1.2}.tile span.s{font-size:13px;font-weight:600;color:var(--mu)}
+.badge{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;background:#fff;color:#111}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--nav);border-top:1px solid var(--ln4);padding:10px 0 calc(14px + env(safe-area-inset-bottom))}
+.nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mu2);text-align:center;min-height:44px}
+.nav button.on{color:var(--mt)}
+.rec{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:18px;width:100%}
+.rec .ib{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.rec b{font-size:15px;font-weight:800;display:block}.rec span{font-size:13px;font-weight:600;color:var(--mu)}
+.top{display:flex;align-items:center;gap:12px}
+.sq{width:44px;height:44px;border-radius:14px;background:var(--sf);border:1px solid var(--ln3);color:var(--mu);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--sf2);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--mt);box-shadow:0 0 10px rgba(110,224,184,.5);transition:width .3s}
+.chip{display:inline-block;padding:4px 10px;border-radius:9px;font-size:12px;font-weight:800;white-space:nowrap}
+.q{font-size:21px;font-weight:800;line-height:1.32}
+.opt{background:var(--sf);color:var(--tx2);border:1px solid var(--ln);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:12px;min-height:54px;font-size:15px;font-weight:600;line-height:1.3;width:100%}
+.opt .let{width:30px;height:30px;border-radius:10px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;color:var(--mu3)}
+.opt.ok{background:var(--tg);border-color:#4FC99D;color:var(--tx);box-shadow:0 0 18px rgba(79,201,157,.18)}.opt.ok .let{background:#4FC99D;color:#06281C}
+.opt.bad{background:var(--tr);border-color:#D2495B;color:var(--tx)}.opt.bad .let{background:#D2495B;color:#fff}
+.opt.pick{border-color:#5B8DEF;background:var(--tb)}.opt.pick .let{background:#3366D6;color:#fff}
+.opt.dim{opacity:.55}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:18px 20px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;max-height:75vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:3}
+.sheet>*{flex-shrink:0}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.lv i{height:7px;border-radius:4px;background:var(--ln2)}.lv i.on{background:var(--mt)}
+.why{background:var(--sf6);border:1px solid rgba(110,224,184,.25);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.5;color:var(--tx3)}
+.card{background:var(--sf);border:1px solid var(--ln3);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:700}
+.mt{display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:11px 12px;min-height:80px;justify-content:space-between;width:100%}
+.mt b{font-size:13px;font-weight:800;line-height:1.2}
+.mbar{height:6px;border-radius:3px;background:var(--ln);flex:1;overflow:hidden}.mbar i{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--mu)}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.search{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);color:var(--mu2)}
+.search input{border:0;outline:0;background:transparent;color:var(--tx);font:600 15px Manrope,sans-serif;flex:1;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{padding:8px 13px;border-radius:13px;background:var(--sf);border:1px solid var(--ln);font-size:13px;font-weight:800;white-space:nowrap}
+.chips button.on{background:var(--mt);color:#06281C;border-color:var(--mt)}
+.star{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--mu2);flex-shrink:0;margin:-10px -10px -10px 0}
+.star.on{color:#F0A040}.star.on svg{fill:#F0A040}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--ln2);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:700;z-index:9}
+.tbar{flex:1;height:10px;border-radius:5px;background:var(--sf2);overflow:hidden}.tbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#4FC99D,#7FE9C3);box-shadow:0 0 10px rgba(110,224,184,.5);animation:shrink linear forwards}.tbar.low i{background:linear-gradient(90deg,#D2495B,var(--rt));box-shadow:0 0 10px rgba(210,73,91,.6)}@keyframes shrink{from{width:var(--w)}to{width:0}}
+.timer{font-size:15px;font-weight:800;padding:6px 12px;border-radius:12px;background:var(--ta);color:#F0A040;white-space:nowrap}
+.hearts{display:flex;gap:4px;color:#D2495B}.hearts svg{fill:#D2495B}.hearts svg.off{fill:none;opacity:.35}
+.empty{text-align:center;padding:30px 10px;color:var(--mu);font-weight:600;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-.top{display:flex;align-items:center;gap:12px}
-.iconbtn{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--mute)}
-.iconbtn.bx{background:var(--card);border:2px solid var(--line);color:var(--ink)}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:112px;text-align:left;transition:transform .08s}
-.tile:active{transform:translateY(3px)}
-.tile .ib{width:38px;height:38px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center}
-.tile b{font-size:16px;font-weight:900;display:block}.tile span.s{font-size:13px;color:var(--mute)}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);z-index:5}
-.tabs div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 0 calc(10px + env(safe-area-inset-bottom))}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute);min-height:48px;justify-content:center}
-.tabs button.on{color:var(--link);font-weight:900}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;min-height:58px;border-radius:18px;background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:16px;font-weight:700;line-height:1.35;transition:transform .08s}
-.opt:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.opt .lt{width:34px;height:34px;border-radius:11px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none;color:var(--mute)}
-.opt .tx{flex:1}.opt .tg{font-size:13px;font-weight:900;flex:none}
-.opt.ok{background:var(--goodbg);border-color:var(--goodb);box-shadow:0 4px 0 var(--goodb)}.opt.ok .lt{background:#2E7A4E;border-color:#2E7A4E;color:#fff}.opt.ok .tg{color:var(--good)}
-.opt.no{background:var(--badbg);border-color:var(--badb);box-shadow:0 4px 0 var(--badb)}.opt.no .lt{background:#B24A3F;border-color:#B24A3F;color:#fff}.opt.no .tg{color:var(--bad)}
-.opt.dim{color:var(--mute)}
-.opt.sel{background:var(--selbg);border-color:var(--selb);box-shadow:0 4px 0 var(--selb)}.opt.sel .lt{background:#3F6EA8;border-color:#3F6EA8;color:#fff}
-.fb{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;display:flex;flex-direction:column;gap:8px;z-index:6;animation:up .22s ease-out}
-.fb.okb{background:var(--goodbg)}.fb.nob{background:var(--badbg)}
-.fb h3{font-size:21px;display:flex;align-items:center;gap:10px}.fb .dot{width:34px;height:34px;border-radius:17px;color:#fff;display:flex;align-items:center;justify-content:center}
-.fb p{margin:0;font-size:15px;line-height:1.45}
-.note{background:var(--warn);color:var(--warnt);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.4}
-@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
-.sheetbg{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:9;display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:480px;background:var(--bg);border-radius:26px 26px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-height:88dvh;overflow:auto;animation:up2 .2s ease-out}
-@keyframes up2{from{transform:translateY(40px);opacity:0}}
-.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:14px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:900;font-size:15px}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 3px 0 var(--accd)}
-.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;min-height:56px}
-.row+.row{border-top:2px solid var(--line)}
-.nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
-.nav button{height:30px;border-radius:8px;font-size:12px;font-weight:900;background:var(--trk);color:var(--mute)}
-.nav button.a{background:var(--selbg);color:var(--selb)}.nav button.c{background:#3F6EA8;color:#fff}
-.q{font-size:21px;font-weight:900;line-height:1.3;margin:0}
-.tag{align-self:flex-start;padding:4px 10px;border-radius:8px;background:var(--t1);color:var(--good);font-size:13px;font-weight:900}
-.lc{padding:14px;display:flex;flex-direction:column;gap:10px}
-.ans{display:flex;gap:8px;align-items:flex-start;background:var(--goodbg);color:var(--good);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:800;line-height:1.35;text-align:left;width:100%}
-.ans.h{background:var(--trk);color:var(--mute);justify-content:center}
-.wbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:12px;background:var(--warn);color:var(--warnt);font-size:14px;font-weight:900}
-.why{background:var(--t3);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.why b{display:flex;align-items:center;gap:6px;font-weight:900;color:var(--warnt)}.why p{margin:0;font-size:15px;line-height:1.45}
-.search{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--mute)}
-.search input{flex:1;border:0;background:none;font:800 16px Nunito,sans-serif;color:var(--ink);outline:none}
-.sw{width:46px;height:28px;border-radius:14px;background:var(--line);display:flex;padding:3px;flex:none;transition:background .15s}
-.sw i{width:22px;height:22px;border-radius:11px;background:#fff;transition:transform .15s}
-.sw.on{background:var(--acc)}.sw.on i{transform:translateX(18px)}
-.scrollx{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.scrollx .chip{flex:none}
-.big{font-size:30px;font-weight:900;line-height:1.1}
-.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stat3 div{border-radius:16px;padding:10px 12px;border:2px solid}
-.stat3 b{display:block;font-size:20px;font-weight:900}.stat3 span{font-size:12px;font-weight:800}
-.ring{position:relative;width:170px;height:170px;margin:0 auto}.ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900}
-.loading{max-width:480px;margin:40vh auto 0;text-align:center;color:var(--mute)}
-</style>
-<div id="app"><p class="loading">Загружаю вопросы…</p></div>
-
+<div id="app"></div>
+<script src="questions.js"></script>
 <script>
-{
-const L='АБВГДЕЖЗИК';
-const KEY='medtest-v1';
+const Q=window.Q_DATA||[];
+const IMG="img/hero-dark.webp";
+const IMG_L="img/hero-light.webp";
+const TOPICS=[...new Set(Q.map(q=>q.t))];
+Q.forEach((q,i)=>q.num=i+1);
+const BS=100;
+const BLOCKS=[];for(let i=0;i<Q.length;i+=BS)BLOCKS.push([i+1,Math.min(i+BS,Q.length)]);
+const blockIds=b=>b<0?Q.map(q=>q.id):Q.filter(q=>q.num>=BLOCKS[b][0]&&q.num<=BLOCKS[b][1]).map(q=>q.id);
+const bName=b=>b<0?'Все вопросы':`${BLOCKS[b][0]}–${BLOCKS[b][1]}`;
+const IV=[0,1,3,7,14,30];
+const LV=['Новый','Слабо','Учу','Знаю','Уверенно','Выучен'];
+const KEY='lechdelo-v2';
+let S=load();
+const mq=matchMedia('(prefers-color-scheme: light)');
+function applyTheme(){const t=S.theme||'dark';const L=t==='light'||(t==='auto'&&mq.matches);document.documentElement.dataset.theme=L?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=L?'#F0F4F3':'#07090A'}
+try{mq.addEventListener('change',()=>{if(S.theme==='auto')applyTheme()})}catch(e){}
+applyTheme();
+S.rec=S.rec||{};S.king=S.king||{lvl:0,crowns:0};
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.st)return d}catch(e){}return{st:{},bm:{},days:[],sessions:0,rec:{}}}
+function save(){S.v=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const st=id=>S.st[id]||(S.st[id]={seen:0,ok:0,bad:0,lv:0,due:0,last:null});
+const DAY=86400000;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+function streak(){let s=0,d=today();const set=new Set(S.days);if(!set.has(d))d-=DAY;while(set.has(d)){s++;d-=DAY}return s}
+function markDay(){const t=today();if(!S.days.includes(t))S.days.push(t)}
+function daysLeft(){if(!S.exam)return null;return Math.max(0,Math.ceil((S.exam.d-today())/DAY))}
+function perDay(){const d=daysLeft();if(d===null)return null;const left=Q.filter(q=>isNew(q.id)).length+((S.nt&&S.nt.d===today())?S.nt.n:0);return Math.ceil(left/Math.max(1,d-14))}
+const fmtDate=ms=>new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const isDue=id=>{const s=S.st[id];return s&&s.seen&&s.due<=Date.now()};
+const isNew=id=>!S.st[id]||!S.st[id].seen;
+const isErr=id=>{const s=S.st[id];return s&&s.bad>0&&s.lv<3};
+function mastery(ids){if(!ids.length)return 0;return Math.round(ids.reduce((a,id)=>a+((S.st[id]&&S.st[id].lv)||0),0)/(ids.length*5)*100)}
+function acc(ids){let o=0,b=0;ids.forEach(id=>{const s=S.st[id];if(s){o+=s.ok;b+=s.bad}});return o+b?Math.round(o/(o+b)*100):null}
+function topicInfo(t){const ids=Q.filter(q=>q.t===t).map(q=>q.id);const n=ids.reduce((a,id)=>a+((S.st[id]&&S.st[id].ok+S.st[id].bad)||0),0);return{t,ids,m:mastery(ids),a:acc(ids),seen:ids.filter(id=>!isNew(id)).length,n}}
+function level(info){if(!info.seen)return 0;if(info.m>=80)return 4;if(info.n>=3&&info.a<50)return 1;if(info.m>=50&&info.a>=70)return 3;return 2}
+const PAL={4:['#2E7A4E','var(--tg)','var(--bgr)'],3:['#4FC99D','var(--tg2)','var(--bgr)'],2:['#E0A040','var(--ta)','var(--ba)'],1:['#D2495B','var(--tr2)','var(--br)'],0:['var(--mu4)','var(--sf)','var(--ln)']};
+function weight(id){const s=S.st[id];if(!s||!s.seen)return 1.2;if(s.lv<=1)return 4+s.bad*1.5;if(s.due<=Date.now())return 3;return [1,1,1,.5,.25,.1][s.lv]}
+function smartPick(ids,n){const pool=ids.map(id=>({id,w:weight(id)}));const out=[];while(out.length<n&&pool.length){const tot=pool.reduce((a,p)=>a+p.w,0);let r=Math.random()*tot,i=0;for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break}out.push(pool[i].id);pool.splice(i,1)}return out}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const byId=id=>Q.find(q=>q.id===id);
+const whyH=q=>esc(q.e)+(q.f?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--ta);color:var(--at);font-size:13px;font-weight:700;line-height:1.45">Сверь с методичкой: ${esc(q.f)}</div>`:'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const n1=n%10;if(n>10&&n<20)return c;if(n1>1&&n1<5)return b;if(n1===1)return a;return c};
 const I={
-x:'<path d="M6 6l12 12M18 6L6 18"/>',
-chk:'<path d="M5 12l5 5L20 7"/>',
-arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',
-back:'<path d="M15 6l-6 6 6 6"/>',
-chev:'<path d="M9 6l6 6-6 6"/>',
-book:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
-clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
-shuf:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
-redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
-zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
-heart:'<path d="M12 20s-7-4.4-9-9a4.5 4.5 0 0 1 9-3 4.5 4.5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
-star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
-grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
 home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
-learn:'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',
-chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
-bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>'
+book:'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',
+map:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+shuffle:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+repeat:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',
+play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
+flame:'<path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-9z"/>',
+check:'<path d="M5 12l5 5L20 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',crown:'<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/>',robot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
 };
-const ic=(n,st='')=>`<svg class="ic" ${st?`style="${st}"`:''} viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=s=>document.querySelector(s);
+const ic=(n,st='')=>`<svg class="ic" style="${st}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const MODES={
+train:{t:'Обучение',s:'с объяснениями',ic:'book',c:['var(--tg)','var(--bgr)','#2E7D62'],n:10,fb:true},
+exam:{t:'Экзамен',s:'на время',ic:'timer',c:['var(--tb)','var(--bb)','#3366D6'],n:10,fb:false},
+random:{t:'Случайные',s:'из всех вопросов',ic:'shuffle',c:['var(--ta)','var(--ba)','#B8742A'],n:10,fb:true},
+errors:{t:'Ошибки',s:'сложные вопросы',ic:'repeat',c:['var(--tr2)','var(--br)','#D2495B'],n:10,fb:true},
+blitz:{t:'Блиц',s:'секунды или общее время',ic:'bolt',c:['var(--tv)','var(--bv)','#7A5BE0'],n:10,fb:'quick',per:6},
+survival:{t:'Выживание',s:'1, 3 или 5 жизней',ic:'heart',c:['var(--tp)','var(--bp)','#C94A8C'],n:99,fb:'quick',lives:3},
+king:{t:'Царь горы',s:'против бота',ic:'crown',c:['var(--ty)','var(--by)','#D9A520'],n:7,fb:'quick',per:10}
+};
+function kPts(id){const q=byId(id),y=sess.ans[id]===q.a,b=sess.bAns[id].ok,yt=(sess.yT||{})[id]??1e9,bt=sess.bAns[id].t;let Y=y?1:0,B=b?1:0;if(y&&(!b||yt<bt))Y+=.5;else if(b&&(!y||bt<=yt))B+=.5;return[Y,B,yt,bt]}
+function kSum(ids){return ids.filter(x=>sess.ans[x]!==undefined).reduce((a,x)=>{const p=kPts(x);return[a[0]+p[0],a[1]+p[1]]},[0,0])}
+const fmt=n=>String(n).replace('.',',');
+const TWIN_MIN=50;
+const nAns=()=>Object.values(S.st).reduce((a,s)=>a+s.ok+s.bad,0);
+function twinP(id){const s=S.st[id];if(s&&s.h&&s.h.length){let w=0,v=0;s.h.forEach((x,i)=>{const k=Math.pow(.7,s.h.length-1-i);w+=k;v+=k*x});return v/w}const ta=acc(Q.filter(q=>q.t===byId(id).t).map(q=>q.id));if(ta!==null)return ta/100;const oa=acc(Q.map(q=>q.id));return oa!==null?oa/100:.5}
+function twinT(id){const s=S.st[id];return (s&&s.t)||S.avgT||7000}
+function twinSnap(){const p={},t={};Q.forEach(q=>{p[q.id]=+twinP(q.id).toFixed(3);t[q.id]=twinT(q.id)});return{at:Date.now(),p,t}}
+function twinReady(){const N=nAns(),seen=Q.filter(q=>!isNew(q.id)).length;return Math.min(100,Math.round(Math.min(N/TWIN_MIN,seen/Math.ceil(Q.length*.15))*100))}
+function ensureSnap(){if(nAns()<TWIN_MIN)return;if(!S.snap||Date.now()-S.snap.at>=7*DAY){S.snap=twinSnap();save()}}
+const BOTS=[{n:'Стажёр',acc:.55,t:[4000,8500]},{n:'Ординатор',acc:.7,t:[3200,7000]},{n:'Отличник',acc:.82,t:[2500,5500]},{n:'Профессор',acc:.92,t:[1800,4200]}];
+let ask=null;let deferredPrompt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(view==='home')go()});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;S.instHide=1;save();if(view==='home')go()});
+function installCard(){if(isStandalone()||S.instHide)return'';
+  if(deferredPrompt)return `<div class="glass" style="padding:12px 14px;display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:12px;overflow:hidden;flex-shrink:0"><img src="img/icon-192.png" alt="" style="width:100%;height:100%"></span><span style="flex:1"><b style="display:block;font-size:15px">Установить приложение</b><span class="muted" style="font-size:13px;font-weight:600">иконка на экране, работает без интернета</span></span><button class="btn pri" data-a="install" style="width:auto;height:40px;padding:0 16px;font-size:15px">Установить</button><button data-a="insthide" aria-label="Скрыть" style="width:32px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--mu2)">${ic('x','width:18px;height:18px')}</button></div>`;
+  if(isIOS)return `<div class="glass" style="padding:12px 14px;display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;border-radius:12px;overflow:hidden;flex-shrink:0"><img src="img/icon-192.png" alt="" style="width:100%;height:100%"></span><span style="flex:1;font-size:13px;font-weight:600;line-height:1.45" class="muted"><b style="display:block;font-size:15px;color:var(--tx)">Установи на экран «Домой»</b>Нажми <b style="color:var(--tx)">«Поделиться»</b> внизу Safari → <b style="color:var(--tx)">«На экран „Домой“»</b>. Так прогресс не сотрётся, и тренажёр будет работать без интернета.</span><button data-a="insthide" aria-label="Скрыть" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--mu2);flex-shrink:0">${ic('x','width:18px;height:18px')}</button></div>`;
+  return ''}
+function askSheet(){if(!ask)return'';return `<div style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:18" data-a="askno"></div><div class="sheet" role="alertdialog" aria-label="${esc(ask.title)}" style="z-index:19;background:var(--sh);border-top:1px solid var(--ln)"><b style="font-size:19px">${esc(ask.title)}</b>${ask.text?`<div class="muted" style="font-size:14px;font-weight:600;line-height:1.5;white-space:pre-line">${esc(ask.text)}</div>`:''}<button class="btn ${ask.danger?'red':'pri'}" data-a="askyes">${esc(ask.yes)}</button><button class="btn sec2" data-a="askno">${esc(ask.no||'Отмена')}</button></div>`}
+function confirmSheet(title,text,yes,fn,danger,no){ask={title,text,yes,fn,danger,no};go()}
+let quitSheet=false,dateSheet=false,gridSheet=false;
+const RESUMABLE=['train','random','errors'];
+let view='home',sess=null,picker=null,learn={q:'',b:0,hide:false,open:{}},bmFilter='Все',toastT=null,tick=null;
 
-let Q=[],S={},view='home',sess=null,sheet=null,learn={b:0,q:'',hide:false,open:{},why:{}},tick=null,fbTimer=null;
-let BS=25;
-
-function loadS(){let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}const s=Object.assign({st:{},miss:[],fav:[],rec:{surv:0},shuf:true,resume:null},o);if(s.rec.blitz&&!s.rec.bt3)s.rec.bt3=s.rec.blitz;delete s.rec.blitz;return s}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const nb=()=>Math.ceil(Q.length/BS);
-const bIds=b=>Q.slice(b*BS,(b+1)*BS).map(q=>q.n);
-const bName=b=>`${b*BS+1}–${Math.min((b+1)*BS,Q.length)}`;
-function totals(){let ans=0,c=0,w=0;for(const k in S.st){ans++;c+=S.st[k].c;w+=S.st[k].w}return{ans,acc:c+w?Math.round(c/(c+w)*100):0}}
-function bStat(b){const ids=bIds(b);let a=0,ok=0;ids.forEach(n=>{const s=S.st[n];if(s){a++;if(s.l)ok++}});return{a,ok,n:ids.length}}
-const fmt=s=>{s=Math.max(0,Math.round(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
-const isFav=n=>S.fav.includes(n);
-
-const MODES={train:'Тренировка',rand:'Случайные',miss:'Работа над ошибками',fav:'Избранное',exam:'Экзамен',blitz:'Блиц',surv:'Выживание',retry:'Повтор ошибок'};
-
-function start(mode,ids,extra={}){
-  if(!ids.length)return;
-  clearInterval(tick);
-  const order={};ids.forEach(n=>{const k=Q[n-1].o.map((_,i)=>i);order[n]=S.shuf?shuffle(k):k});
-  sess=Object.assign({mode,ids,i:0,ans:{},order,t0:Date.now(),streak:0,best:0,lives:3,label:MODES[mode]},extra);
-  if(mode==='exam'||(mode==='blitz'&&sess.kind==='total'))sess.end=Date.now()+sess.min*60000;
-  if(mode==='blitz')sess.rk=sess.kind==='per'?'bq'+sess.sec:'bt'+sess.min;
-  sheet=null;view=mode==='exam'?'exam':'quiz';
-  persist();go();
+function startSession(mode,ids,label,cnt,mins,opt){opt=opt||{};
+  const M=Object.assign({},MODES[mode]||MODES.train);if(cnt!==undefined)M.n=cnt||ids.length;
+  let list;
+  if(mode==='exam')list=shuffle(ids);
+  else list=smartPick(ids,Math.min(M.n,ids.length));
+  if(mode==='random'||mode==='survival'||mode==='blitz')list=shuffle(list);
+  if(mode==='king')list=shuffle(ids).slice(0,7);
+  if(mode==='exam')list=list.slice(0,M.n);
+  if(!list.length){toast('Здесь пока нет вопросов');return}
+  sess={mode,label:label||M.t,list,i:0,ans:{},order:{},lives:opt.lives||M.lives||0,maxL:opt.lives||M.lives||0,start:Date.now(),showWhy:false,picked:null,per:mode==='blitz'?(mins?0:(opt.sec||M.per)):mode==='king'?10:0,qStart:Date.now(),rk:opt.rk||(mode==='survival'?'surv'+(opt.lives||M.lives):null)};
+  list.forEach(id=>sess.order[id]=shuffle([0,1,2,3,4].slice(0,byId(id).o.length)));
+  if(mins)sess.end=Date.now()+mins*60000;
+  if(sess.per)sess.qEnd=Date.now()+sess.per*1000;
+  if(mode==='king'){sess.bAns={};sess.bDone={};
+    if(opt.twin){const sn=opt.twin==='snap'?S.snap:null;sess.bot=-1;sess.twin=opt.twin;sess.bn=opt.twin==='snap'?'Ты от '+fmtDate(S.snap.at):'Двойник';list.forEach(id=>{const pp=sn?sn.p[id]:twinP(id),tt=sn?sn.t[id]:twinT(id);sess.bAns[id]={ok:Math.random()<pp,t:Math.min(9500,Math.max(900,tt*(.8+Math.random()*.4)))}})}
+    else{const B=BOTS[opt.bot];sess.bot=opt.bot;sess.bn=B.n;list.forEach(id=>{sess.bAns[id]={ok:Math.random()<B.acc,t:B.t[0]+Math.random()*(B.t[1]-B.t[0])}})}}
+  if(RESUMABLE.includes(mode)&&S.resume){delete S.resume;save()}
+  sess.flag={};view='quiz';startTick();go();window.scrollTo(0,0);
 }
-function persist(){
-  if(sess&&!sess.done&&!['exam','blitz'].includes(sess.mode))S.resume=sess;else if(sess&&sess.done&&S.resume&&S.resume.t0===sess.t0)S.resume=null;
-  save();
-}
-function record(n,ok){
-  const s=S.st[n]||(S.st[n]={c:0,w:0,l:0});ok?s.c++:s.w++;s.l=ok?1:0;
-  const i=S.miss.indexOf(n);if(ok&&i>=0)S.miss.splice(i,1);if(!ok&&i<0)S.miss.push(n);
-}
-function choose(oi){
-  const n=sess.ids[sess.i],q=Q[n-1];
-  if(sess.ans[n]!==undefined)return;
-  sess.ans[n]=oi;
-  if(sess.mode==='exam'){persist();const nx=sess.ids.findIndex((m,k)=>k>sess.i&&sess.ans[m]===undefined);setTimeout(()=>{if(view==='exam'){if(nx>=0)sess.i=nx;go()}},250);go();return}
-  const ok=oi===q.a;record(n,ok);
-  sess.streak=ok?sess.streak+1:0;sess.best=Math.max(sess.best,sess.streak);
-  if(sess.mode==='surv'&&!ok)sess.lives--;
-  persist();go();
-  if(sess.mode==='blitz'){clearTimeout(fbTimer);fbTimer=setTimeout(next,ok?450:900)}
-  else setTimeout(()=>{const f=$('.fb');f&&f.querySelector('.btn').focus({preventScroll:true})},50);
-}
-function timeout(){
-  if(!sess||view!=='quiz')return;
-  const n=sess.ids[sess.i];if(sess.ans[n]!==undefined)return;
-  sess.ans[n]=-1;record(n,false);sess.streak=0;go();
-  clearTimeout(fbTimer);fbTimer=setTimeout(next,1300);
+function startTick(){clearInterval(tick);tick=setInterval(()=>{if(view!=='quiz'||!sess){clearInterval(tick);return}
+  const M=MODES[sess.mode]||{};const now=Date.now();
+  if(sess.end&&now>=sess.end){finish();return}
+  if(sess.bAns&&!sess.bDone[cur()]&&sess.ans[cur()]===undefined&&now-sess.qStart>=sess.bAns[cur()].t){sess.bDone[cur()]=1;const be=document.getElementById('botst');if(be){be.textContent='ответил';be.style.color='var(--at)'}}
+  if(sess.per&&sess.ans[cur()]===undefined&&now>=sess.qEnd){answer(-1);return}
+  const el=document.getElementById('tm');if(el)el.textContent=timeLeft();const tb=document.getElementById('tb');if(tb&&sess.per&&sess.ans[cur()]===undefined)tb.classList.toggle('low',sess.qEnd-now<2000);
+},250)}
+const cur=()=>sess.list[sess.i];
+function timeLeft(){const M=MODES[sess.mode]||{};let ms=sess.end?sess.end-Date.now():sess.per?sess.qEnd-Date.now():0;ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return sess.end?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s} с`}
+function grade(id,ok,dt){const s=st(id);s.h=(s.h||[]).concat(ok?1:0).slice(-8);if(dt&&dt>300&&dt<60000){s.t=s.t?Math.round(s.t*.6+dt*.4):dt;S.avgT=S.avgT?Math.round(S.avgT*.9+dt*.1):dt}{const dk=today();S.hist=S.hist||{};const H=S.hist[dk]||(S.hist[dk]={ok:0,n:0});H.n++;if(ok)H.ok++}if(!s.seen){const t=today();if(!S.nt||S.nt.d!==t)S.nt={d:t,n:0};S.nt.n++}s.seen++;s.last=Date.now();if(ok){s.ok++;s.lv=Math.min(5,s.lv+1)}else{s.bad++;s.lv=1}s.due=ok?today()+IV[s.lv]*DAY:Date.now();markDay()}
+function answer(k){
+  const id=cur(),q=byId(id);const M=MODES[sess.mode]||MODES.train;
+  if(sess.mode==='exam'){sess.ans[id]=k;go();if(sess.i<sess.list.length-1)setTimeout(()=>{if(view==='quiz'&&sess&&cur()===id){sess.i++;go()}},320);return}
+  if(sess.ans[id]!==undefined)return;
+  sess.ans[id]=k;const ok=k===q.a;if(sess.bAns){sess.bDone[id]=1;sess.yT=sess.yT||{};sess.yT[id]=Date.now()-sess.qStart}if(sess.per)sess.qLeft=Math.max(0,sess.qEnd-Date.now());
+  if(M.fb===false){go();setTimeout(()=>next(),280);return}
+  grade(id,ok,sess.mode==='blitz'?0:Date.now()-sess.qStart);if(RESUMABLE.includes(sess.mode))S.resume=JSON.parse(JSON.stringify(sess));save();
+  if(sess.mode==='survival'&&!ok)sess.lives--;
+  go();
+  if(M.fb==='quick')setTimeout(()=>{if(view==='quiz'&&sess&&cur()===id)next()},sess.mode==='king'?2200:ok?650:1300);
 }
 function next(){
-  if(!sess||view!=='quiz')return;
-  if(sess.mode==='surv'&&sess.lives<=0)return finish();
-  sess.i++;sess.qEnd=null;
-  if(sess.i>=sess.ids.length)return finish();
-  persist();go();window.scrollTo(0,0);
+  if(sess.mode==='survival'&&sess.lives<=0){finish();return}
+  if(sess.i>=sess.list.length-1){finish();return}
+  sess.i++;sess.showWhy=false;sess.qStart=Date.now();if(RESUMABLE.includes(sess.mode)){S.resume=JSON.parse(JSON.stringify(sess));save()}if(sess.per)sess.qEnd=Date.now()+sess.per*1000;go();
 }
 function finish(){
-  clearInterval(tick);clearTimeout(fbTimer);
-  const s=sess;s.done=true;s.t1=Date.now();
-  let ids=s.ids;
-  if(s.mode==='exam'){ids.forEach(n=>{if(s.ans[n]!==undefined)record(n,s.ans[n]===Q[n-1].a)})}
-  if(s.mode==='blitz'||s.mode==='surv')ids=ids.filter(n=>s.ans[n]!==undefined);
-  s.total=ids.length;s.correct=ids.filter(n=>s.ans[n]===Q[n-1].a).length;
-  s.wrong=ids.filter(n=>s.ans[n]!==Q[n-1].a);
-  if(s.mode==='blitz'&&s.correct>(S.rec[s.rk]||0)){S.rec[s.rk]=s.correct;s.newRec=1}
-  if(s.mode==='surv'&&s.correct>S.rec.surv){S.rec.surv=s.correct;s.newRec=1}
-  persist();view='res';sheet=null;go();window.scrollTo(0,0);
+  clearInterval(tick);
+  if(sess.mode==='exam'){sess.list.forEach(id=>{if(sess.ans[id]===undefined)sess.ans[id]=-1;grade(id,sess.ans[id]===byId(id).a)})}
+  if(S.resume&&RESUMABLE.includes(sess.mode))delete S.resume;quitSheet=gridSheet=false;ask=null;
+  if(sess.mode==='king'){const done=sess.list.filter(id=>sess.ans[id]!==undefined);const ks=kSum(done);sess.you=ks[0];sess.botS=ks[1];sess.win=sess.forfeit?-1:sess.you>sess.botS?1:sess.you<sess.botS?-1:0;
+    if(sess.win===1&&sess.bot>=0){if(sess.bot===S.king.lvl&&S.king.lvl<BOTS.length-1){S.king.lvl++;sess.unlocked=BOTS[S.king.lvl].n}if(sess.bot===BOTS.length-1){S.king.crowns++;sess.crown=1}}}
+  if(sess.rk){const c=sess.list.filter(id=>sess.ans[id]===byId(id).a).length;sess.prevRec=S.rec[sess.rk]||0;if(c>sess.prevRec){S.rec[sess.rk]=c;sess.newRec=c>0}}
+  S.sessions++;save();view='result';go();window.scrollTo(0,0);
 }
+function toast(t){clearTimeout(toastT);let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;toastT=setTimeout(()=>el.remove(),1800)}
+function ring(p,size,label){const r=size/2-8,C=2*Math.PI*r,L=Math.max(C*p/100,4);return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Освоено ${label}" style="flex-shrink:0"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" style="stroke:var(--sf3)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" style="stroke:#4FC99D" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L} ${C}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="${size/2}" y="${size/2+6}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="${Math.round(size/4.6)}" font-weight="800" style="fill:var(--tx)">${label}</text></svg>`}
+function nav(){const it=[['home','home','Главная'],['learn','book','Учить'],['map','map','Карта'],['bm','star','Закладки']];return `<nav class="nav" aria-label="Разделы"><div>${it.map(([v,i,l])=>`<button data-a="nav" data-v="${v}" class="${view===v?'on':''}" ${view===v?'aria-current="page"':''}>${ic(i,'width:22px;height:22px')}${l}</button>`).join('')}</div></nav>`}
 
-/* ---------- views ---------- */
-function tabs(){
-  const t=[['home','home','Тесты'],['learn','learn','Учить'],['stats','chart','Статистика']];
-  return `<nav class="tabs" aria-label="Разделы"><div>${t.map(([v,i,n])=>`<button data-a="tab" data-v="${v}" class="${view===v?'on':''}">${ic(i,'width:22px;height:22px')}${n}</button>`).join('')}</div></nav>`;
-}
 function vHome(){
-  const t=totals(),pct=Math.round(t.ans/Q.length*100),r=S.resume,mc=S.miss.length;
-  const cont=r?`${esc(r.label)} · вопрос ${r.i+1} из ${r.ids.length}`:`Тренировка · ${bName(0)}`;
-  const tile=(a,c,iconBg,icon,name,sub,badge='')=>`<button class="tile" data-a="${a}" style="background:var(--t${c});box-shadow:0 4px 0 var(--t${c}s)"><span style="display:flex;justify-content:space-between;align-items:flex-start"><span class="ib" style="background:${iconBg}">${ic(icon)}</span>${badge}</span><span><b>${name}</b><span class="s">${sub}</span></span></button>`;
-  return `<div class="wrap">
-  <div><div class="small mute">Подготовка к экзамену</div><h1 style="font-size:27px;margin-top:2px">Лечебное дело</h1></div>
-  <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="big">${t.ans}<span class="mute" style="font-size:16px;font-weight:700"> из ${Q.length}</span></div><span class="pill" style="background:var(--goodbg);color:var(--good)">${t.ans?t.acc+'% верно':'начни с первого'}</span></div>
-    <div class="track"><i style="width:${pct}%"></i></div>
+  const all=Q.map(q=>q.id),m=mastery(all),a=acc(all),seen=all.filter(id=>!isNew(id)).length;
+  const due=all.filter(isDue).length,err=all.filter(isErr).length,nw=all.filter(isNew).length;
+  const infos=TOPICS.map(topicInfo);
+  const weak=infos.filter(i=>i.n>=2&&i.a<70).sort((x,y)=>(x.a-y.a)||(x.m-y.m))[0];
+  const worstQ=all.filter(id=>S.st[id]&&S.st[id].bad>=2).sort((x,y)=>S.st[y].bad-S.st[x].bad)[0];
+  const strong=infos.filter(i=>i.m>=60&&i.m<100).sort((x,y)=>y.m-x.m)[0];
+  const sk=streak();
+  let recs='';
+  if(!seen)recs+=rec('green','play','Начни с обучения','система узнает твои слабые места','train');
+  if(weak)recs+=rec('red','target',`Слабая тема: ${weak.t}`,`${weak.a??0}% верно · пройди ${Math.min(10,weak.ids.length)} вопросов`,'topic',weak.t);
+  if(worstQ)recs+=rec('amber','repeat',`Один вопрос — ${S.st[worstQ].bad} ${pl(S.st[worstQ].bad,'ошибка','ошибки','ошибок')}`,`«${esc(byId(worstQ).q.slice(0,34))}…»`,'one',worstQ);
+  if(strong)recs+=rec('green','check',`${strong.t} почти выучена`,`освоено ${strong.m}% · добей до конца`,'topic',strong.t);
+  const todo=Math.min(10,due+err+nw);
+  return `<main class="scr">
+  <section class="hero">
+  <img class="hero-img d" src="${IMG}" alt="" style="position:absolute;top:0;right:-6px;width:176px;height:188px;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);mask-composite:intersect;pointer-events:none">
+    <img class="hero-img l" src="${IMG_L}" alt="" style="position:absolute;top:0;right:-6px;width:176px;height:188px;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);mask-composite:intersect;pointer-events:none">
+    <button class="theme-btn" data-a="theme" aria-label="${document.documentElement.dataset.theme==='light'?'Включить тёмную тему':'Включить светлую тему'}">${ic(document.documentElement.dataset.theme==='light'?'moon':'sun','width:18px;height:18px')}</button>
+    <div style="position:relative;display:flex;flex-direction:column;gap:4px">
+    <span style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span class="pill">${ic('flame','width:15px;height:15px;fill:#F0A040;stroke:#F0A040')}${sk?sk+' '+pl(sk,'день','дня','дней')+' подряд':'Начни серию сегодня'}</span>
+    <button class="pill" data-a="date" style="color:${S.exam?'var(--tx)':'var(--mt)'}">${ic('clock','width:15px;height:15px')}${S.exam?`До экзамена ${S.exam.approx?'≈ ':''}${daysLeft()} ${pl(daysLeft(),'день','дня','дней')}`:'Дата экзамена'}</button></span>
+    <h1 class="h1" style="margin-top:12px">Лечебное<br><span style="color:var(--mt)">дело</span></h1>
+    <div class="muted" style="font-size:14px;font-weight:600;margin-top:4px">Подготовка к НЦНЭ · ${Q.length} ${pl(Q.length,'вопрос','вопроса','вопросов')}</div>
+    </div>
+  </section>
+  <button class="glass" data-a="nav" data-v="map" style="position:relative;padding:14px 16px;display:flex;align-items:center;gap:16px;width:100%">
+    ${ring(m,72,m+'%')}
+    <span style="flex:1;display:flex;flex-direction:column;gap:4px"><span class="muted" style="font-size:15px;font-weight:600"><b style="color:var(--tx);font-size:18px">${seen}</b> из ${Q.length} начато</span>
+    <span style="font-size:14px;font-weight:700;color:var(--mt)">${a===null?'ещё нет ответов':a+'% верно'}</span></span>${ic('chev','color:var(--mu2)')}
+  </button>
+  ${installCard()}
+  ${S.resume?`<div class="glass" style="padding:12px 10px 12px 14px;display:flex;align-items:center;gap:12px;border-color:var(--bgr)"><span style="width:40px;height:40px;border-radius:13px;background:#2E7D62;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ic('play','width:18px;height:18px')}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">Не закончено</b><span class="muted" style="font-size:13px;font-weight:600">${esc(S.resume.label)} · ${Object.keys(S.resume.ans).length} из ${S.resume.list.length}</span></span><button class="btn pri" data-a="resume" style="width:auto;height:40px;padding:0 16px;font-size:15px">Продолжить</button><button data-a="drop" aria-label="Удалить незаконченную тренировку" style="width:36px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--mu2);flex-shrink:0;margin-left:-6px">${ic('x','width:18px;height:18px')}</button></div>`:''}
+  <div class="glass" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:800">План на сегодня</span>${S.exam?(()=>{const pd=perDay(),dn=(S.nt&&S.nt.d===today())?S.nt.n:0;return `<span style="font-size:13px;font-weight:700;color:${dn>=pd?'var(--mt)':'var(--at)'}">новых ${dn}/${pd}</span>`})():''}</div>
+    ${planRow('#3366D6','repeat','Повторить — подошёл срок',due)}${planRow('#D2495B','x','Недавние ошибки',err)}${planRow('#2E7D62','plus','Новые вопросы',nw)}${S.exam?`<div class="muted" style="font-size:12px;font-weight:600;line-height:1.4">Чтобы пройти всё к ${fmtDate(S.exam.d)} и оставить 2 недели на повтор — ${perDay()} ${pl(perDay(),'новый вопрос','новых вопроса','новых вопросов')} в день.</div>`:''}
   </div>
-  <div style="display:flex;gap:12px">
-    <button class="btn" data-a="cont" style="flex:1.3;flex-direction:column;align-items:flex-start;min-height:72px"><span>${r?'Продолжить':'Начать'}</span><span style="font-size:13px;font-weight:700;opacity:.85">${cont}</span></button>
-    <button class="btn w" data-a="tab" data-v="learn" style="flex:1;flex-direction:column;align-items:flex-start;min-height:72px"><span>Учить</span><span class="mute" style="font-size:13px;font-weight:700">с ответами</span></button>
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><h2 style="font-size:18px">Режимы</h2><button data-a="sheet" data-v="more" style="color:var(--link);font-size:15px;font-weight:800;min-height:44px">Все режимы</button></div>
-  <div class="tiles" style="margin-top:-8px">
-    ${tile('sheet" data-v="train',1,'#3E7A62','book','Тренировка','с пояснениями')}
-    ${tile('sheet" data-v="exam',2,'#3F6EA8','clock','Экзамен','на время')}
-    ${tile('sheet" data-v="rand',3,'#A86A22','shuf','Случайные','из всех вопросов')}
-    ${tile('miss',4,'#B24A3F','redo','Ошибки',mc?'повторить':'пока пусто',mc?`<span class="pill" style="background:var(--card);color:var(--bad);padding:2px 9px;font-size:13px">${mc}</span>`:'')}
-    ${tile('sheet" data-v="blitz',3,'#C9881F','zap','Блиц','на скорость')}
-    ${tile('go" data-v="surv',4,'#B24A3F','heart','Выживание','3 жизни',S.rec.surv?`<span class="pill" style="background:var(--card);color:var(--bad);padding:2px 9px;font-size:13px">рекорд ${S.rec.surv}</span>`:'')}
-  </div>
-  <p class="small mute" style="margin:0;text-align:center">${Q.length} вопросов · блоки по ${BS}</p>
-</div>${tabs()}`;
-}
-function vQuiz(){
-  const s=sess,n=s.ids[s.i],q=Q[n-1],ch=s.ans[n],done=ch!==undefined,ok=ch===q.a,perm=s.order[n];
-  let right;
-  if(s.mode==='blitz'&&s.kind==='per')right=`<span class="pill" style="background:var(--warn);color:var(--warnt);min-width:64px;justify-content:center">${ic('clock','width:16px;height:16px')}<span id="qtm">${Math.ceil(Math.max(0,(s.qEnd||Date.now()+s.sec*1000)-Date.now())/1000)}</span></span>`;
-  else if(s.mode==='blitz')right=`<span class="pill" style="background:var(--warn);color:var(--warnt)">${ic('clock','width:16px;height:16px')}<span id="tm">${fmt((s.end-Date.now())/1000)}</span></span>`;
-  else if(s.mode==='surv')right=`<span class="pill" style="background:var(--badbg);color:var(--bad)" aria-label="Жизней: ${s.lives}">${[0,1,2].map(k=>ic('heart',`width:16px;height:16px;${k<s.lives?'fill:currentColor':'opacity:.35'}`)).join('')}</span>`;
-  else right=`<span class="small mute" style="font-weight:800">${s.i+1}/${s.ids.length}</span>`;
-  const per=s.mode==='blitz'&&s.kind==='per';
-  const prog=(s.mode==='blitz'&&!per)||s.mode==='surv'?`<span class="pill" style="background:var(--goodbg);color:var(--good)">${ic('chk','width:15px;height:15px')}${Object.keys(s.ans).filter(m=>s.ans[m]===Q[m-1].a).length}</span>`:`<div class="track" style="flex:1"><i style="width:${(s.i+(done?1:0))/s.ids.length*100}%"></i></div>`;
-  const opts=perm.map((oi,k)=>{
-    let c='',tg='';
-    if(done){if(oi===q.a){c='ok';tg='верно'}else if(oi===ch){c='no';tg='твой ответ'}else c='dim'}
-    const lt=done&&oi===q.a?ic('chk','width:18px;height:18px;stroke-width:3'):done&&oi===ch?ic('x','width:18px;height:18px;stroke-width:3'):L[k];
-    return `<button class="opt ${c}" data-a="pick" data-v="${oi}" ${done?'disabled':''}><span class="lt">${lt}</span><span class="tx">${esc(q.o[oi])}</span>${tg&&s.mode!=='blitz'?`<span class="tg">${tg}</span>`:''}</button>`;
-  }).join('');
-  const rk=perm.indexOf(q.a);
-  const fb=done&&s.mode!=='blitz'?`<div class="fb ${ok?'okb':'nob'}" role="status">
-    <h3 style="color:${ok?'var(--good)':'var(--bad)'}"><span class="dot" style="background:${ok?'#2E7A4E':'#B24A3F'}">${ic(ok?'chk':'x','width:18px;height:18px;stroke-width:3')}</span>${ok?(s.streak>=3?`Верно! Серия ${s.streak}`:'Верно!'):'Неправильно'}</h3>
-    ${ok?'':`<p style="font-weight:900;color:var(--bad)">Правильный ответ: ${L[rk]} — ${esc(q.o[q.a])}</p>`}
-    <p>${esc(q.e)}</p>
-    ${q.f?`<div class="note">Сверь с методичкой: ${esc(q.f)}</div>`:''}
-    <button class="btn ${ok?'g':'r'}" data-a="next" style="margin-top:6px">${s.mode==='surv'&&s.lives<=0?'Итог':s.i+1>=s.ids.length?'Итог':'Дальше'}</button>
-  </div>`:'';
-  return `<div class="wrap" style="padding-bottom:${done&&s.mode!=='blitz'?'340px':'40px'}">
-  <div class="top"><button class="iconbtn" data-a="quit" aria-label="Выйти">${ic('x','width:24px;height:24px')}</button>${prog}${(s.mode==='blitz'&&!per)||s.mode==='surv'?'<span style="flex:1"></span>':''}${right}</div>
-  ${per?`<div class="track" style="height:8px;margin-top:-8px"><i id="qbar" style="width:${done?0:Math.max(0,((s.qEnd||Date.now()+s.sec*1000)-Date.now())/(s.sec*10))}%;background:#D98A2B;transition:width .1s linear"></i></div>`:''}
-  <div style="display:flex;flex-direction:column;gap:8px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag">Вопрос № ${n} · ${esc(s.label)}</span><button class="iconbtn" data-a="fav" aria-label="${isFav(n)?'Убрать из избранного':'В избранное'}" style="width:40px;height:40px;color:${isFav(n)?'#D98A2B':'var(--mute)'}">${ic('star',isFav(n)?'fill:currentColor':'')}</button></div>
-    <p class="q">${esc(q.q)}</p>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px">${opts}</div>
-  ${ch===-1?`<p style="text-align:center;margin:4px 0 0;color:var(--bad);font-weight:900">Время вышло</p>`:done||s.mode==='blitz'?'':`<p class="small mute" style="text-align:center;margin:4px 0 0">Ответ выбирается один раз</p>`}
-</div>${fb}`;
-}
+  <button class="cta" data-a="start" data-v="train">${ic('play','width:22px;height:22px')}<span style="flex:1"><b>${seen?'Продолжить обучение':'Начать обучение'}</b><span>${todo?`умная подборка · ${todo} ${pl(todo,'вопрос','вопроса','вопросов')}`:'всё повторено — можно отдохнуть'}</span></span>${ic('chev')}</button>
+  ${recs?`<div class="sec">Советы для тебя</div><div style="display:flex;flex-direction:column;gap:10px;margin-top:-4px">${recs}</div>`:''}
+  <div class="sec">Режимы</div>
+  <div class="grid2" style="margin-top:-4px">${Object.keys(MODES).map(k=>{const M=MODES[k];const n=k==='errors'?err:0;return `<button class="tile" data-a="start" data-v="${k}" style="${k==='king'?'grid-column:1/-1;':''}background:linear-gradient(150deg,${M.c[0]},var(--g0));border:1px solid ${M.c[1]}"><span class="ib" style="background:${M.c[2]}">${ic(M.ic,'width:18px;height:18px')}</span>${n?`<span class="badge">${n}</span>`:''}<span style="display:flex;justify-content:space-between;align-items:flex-end;gap:4px;width:100%"><span><b>${M.t}</b><span class="s">${M.s}</span></span>${ic('chev','width:18px;height:18px;color:var(--mu)')}</span></button>`}).join('')}</div>
+</main>`+nav()}
+function planRow(c,i,l,n){return `<div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700"><span style="width:30px;height:30px;border-radius:10px;background:${c}22;color:${c};display:flex;align-items:center;justify-content:center">${ic(i,'width:16px;height:16px')}</span><span style="flex:1;color:var(--tx2)">${l}</span><b>${n}</b></div>`}
+const RC={red:['var(--tr2)','var(--br)','#D2495B'],amber:['var(--ta)','var(--ba)','#B8742A'],green:['var(--tg)','var(--bgr)','#2E7D62']};
+function rec(c,i,t,s,a,v){const C=RC[c];return `<button class="rec" data-a="rec" data-k="${a}" data-v="${esc(v||'')}" style="background:linear-gradient(150deg,${C[0]},var(--g0));border:1px solid ${C[1]}"><span class="ib" style="background:${C[2]}">${ic(i)}</span><span style="flex:1"><b>${t}</b><span>${s}</span></span>${ic('chev','width:18px;height:18px;color:var(--mu)')}</button>`}
+
+function vDate(){if(!dateSheet)return'';const cur=S.exam?new Date(S.exam.d):null;const iso=cur?`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`:'';
+  return `<div style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:8" data-a="dclose"></div><div class="sheet" role="dialog" aria-label="Дата экзамена" style="z-index:9;background:var(--sh);border-top:1px solid var(--ln)">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">Когда экзамен?</b><button class="sq" data-a="dclose" aria-label="Закрыть">${ic('x')}</button></div>
+  <div class="muted" style="font-size:14px;font-weight:600;line-height:1.45">По дате посчитаем, сколько новых вопросов в день проходить, чтобы успеть всё и оставить последние 2 недели на повтор.</div>
+  <div style="font-size:14px;font-weight:800;color:var(--mu)">Точно не знаешь?</div>
+  <div class="chips" style="flex-wrap:wrap">${[['Начало июня',6,5],['Середина июня',6,15],['Конец июня',6,25]].map(([l,m,d])=>`<button data-a="dapprox" data-v="${m}-${d}" class="${S.exam&&S.exam.approx&&new Date(S.exam.d).getDate()===d?'on':''}">≈ ${l}</button>`).join('')}</div>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:800;color:var(--mu)">Или точная дата<input id="dt" type="date" value="${S.exam&&!S.exam.approx?iso:''}" style="height:48px;border-radius:14px;background:var(--sf);border:1px solid var(--ln2);color:var(--tx);font:600 16px Manrope,sans-serif;padding:0 12px;color-scheme:dark"></label>
+  <button class="btn pri" data-a="dsave">Сохранить дату</button>
+  ${S.exam?'<button class="btn sec2" data-a="dclear" style="color:var(--rt)">Убрать дату</button>':''}</div>`}
+function vPicker(){if(!picker)return'';const M=MODES[picker.mode];const ids=blockIds(picker.b);const bz=picker.mode==='blitz';const counts=picker.mode==='survival'||picker.mode==='king'||(bz&&picker.kind==='total')?[]:picker.mode==='exam'?[25,50,100,200]:[10,20,50];
+  const rk=bz?(picker.kind==='per'?'bq'+picker.sec:'bt'+picker.m):picker.mode==='survival'?'surv'+picker.lives:null;
+  const blitzUI=bz?`<div class="chips"><button class="${picker.kind==='per'?'on':''}" data-a="pk" data-v="per">Секунды на вопрос</button><button class="${picker.kind==='total'?'on':''}" data-a="pk" data-v="total">Время на всё</button></div>
+  ${picker.kind==='per'?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Секунд на ответ</div><div class="chips">${[3,5,10].map(x=>`<button class="${picker.sec===x?'on':''}" data-a="psec" data-v="${x}">${x} сек</button>`).join('')}</div><div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Не успел — вопрос засчитан как ошибка, и сразу следующий.</div>`
+  :`<div style="font-size:14px;font-weight:800;color:var(--mu)">Общее время</div><div class="chips">${[1,3,5].map(x=>`<button class="${picker.m===x?'on':''}" data-a="pm" data-v="${x}">${x} мин</button>`).join('')}</div><div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Ответь правильно на как можно больше вопросов, пока не кончится время.</div>`}`:'';
+  const survUI=picker.mode==='survival'?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Жизни</div><div class="chips">${[1,3,5].map(x=>`<button class="${picker.lives===x?'on':''}" data-a="pl" data-v="${x}" aria-label="${x} ${pl(x,'жизнь','жизни','жизней')}" style="display:flex;align-items:center;gap:6px">${ic('heart','width:15px;height:15px;fill:#D2495B;stroke:#D2495B')}${x}</button>`).join('')}</div><div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">${picker.lives===1?'Одна ошибка — и всё. Режим для смелых.':'Ошибка отнимает жизнь. Сколько вопросов продержишься?'}</div>`:'';
+  const kingUI=picker.mode==='king'?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Соперник · 7 вопросов по 10 секунд · верно = 1, быстрее = +0,5</div><div style="display:flex;flex-direction:column;gap:8px">${BOTS.map((B,i)=>{const lock=i>S.king.lvl,beat=i<S.king.lvl||(i===BOTS.length-1&&S.king.crowns);return `<button data-a="pbot" data-v="${i}" ${lock?'aria-disabled="true"':''} style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid ${picker.bot===i?'#D9A520':'var(--ln)'};background:${picker.bot===i?'var(--ty)':'var(--sf)'};opacity:${lock?.45:1};width:100%"><span style="width:34px;height:34px;border-radius:11px;background:${lock?'var(--sf3)':'var(--ty2)'};color:var(--at);display:flex;align-items:center;justify-content:center">${ic(i===BOTS.length-1?'crown':'robot','width:18px;height:18px')}</span><span style="flex:1"><b style="display:block;font-size:15px">${i+1}. ${B.n}</b><span class="muted" style="font-size:12px;font-weight:600">${Math.round(B.acc*100)}% верных · ${lock?'закрыт':beat?'побеждён':'доступен'}</span></span>${beat?ic('check','color:var(--mt)'):lock?'':ic('chev','color:var(--mu2)')}</button>`}).join('')}</div>${(()=>{const r=twinReady();const ready=r>=100;
+  return `<div style="font-size:14px;font-weight:800;color:var(--mu)">Играть против себя</div><button data-a="pbot" data-v="now" ${ready?'':'aria-disabled="true"'} style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid ${picker.bot==='now'?'#4FC99D':'var(--ln)'};background:${picker.bot==='now'?'var(--tg)':'var(--sf)'};width:100%;${ready?'':'opacity:.55'}"><span style="width:34px;height:34px;border-radius:11px;background:${ready?'var(--tg)':'var(--sf3)'};color:${ready?'var(--mt)':'var(--mu)'};display:flex;align-items:center;justify-content:center">${ic('user','width:18px;height:18px')}</span><span style="flex:1;display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">Двойник</b>${ready?`<span class="muted" style="font-size:12px;font-weight:600">играет как ты · ${Math.round(Q.reduce((a,q)=>a+twinP(q.id),0)/Q.length*100)}% верных</span>`:`<span class="muted" style="font-size:12px;font-weight:600">учится на твоих ответах · ${r}%</span><span class="mbar"><i style="width:${r}%;background:var(--mu4)"></i></span>`}</span>${ready?ic('chev','color:var(--mu2)'):''}</button>`})()}
+  ${S.king.crowns?`<div style="font-size:14px;font-weight:800;color:var(--at);display:flex;align-items:center;gap:6px">${ic('crown','width:18px;height:18px')}Ты царь горы · корон: ${S.king.crowns}</div>`:'<div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Побеждай по очереди. Обыграешь Профессора — станешь царём горы.</div>'}`:'';
+  const recUI=rk?`<div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--at)">${ic('star','width:16px;height:16px;fill:#F0A040;stroke:#F0A040')}Рекорд: ${S.rec[rk]||0} ${pl(S.rec[rk]||0,'верный','верных','верных')}</div>`:'';
+  return `<div style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:8" data-a="pclose"></div><div class="sheet" role="dialog" aria-label="${M.t}" style="z-index:9;background:var(--sh);border-top:1px solid var(--ln)">
+  <div style="display:flex;align-items:center;gap:10px"><span style="width:38px;height:38px;border-radius:12px;background:${M.c[2]};color:#fff;display:flex;align-items:center;justify-content:center">${ic(M.ic)}</span><span style="flex:1"><b style="font-size:19px;font-weight:800;display:block">${M.t}</b><span class="muted" style="font-size:13px;font-weight:600">${M.s}</span></span><button class="sq" data-a="pclose" aria-label="Закрыть">${ic('x')}</button></div>
+  ${blitzUI}${survUI}${kingUI}
+  ${picker.mode==='king'?'':`<div style="font-size:14px;font-weight:800;color:var(--mu)">Какие вопросы</div>
+  <div class="chips" style="flex-wrap:wrap">${[-1,...BLOCKS.map((_,i)=>i)].map(i=>`<button class="${picker.b===i?'on':''}" data-a="pb" data-v="${i}">${i<0?'Все':bName(i)}</button>`).join('')}</div>`}
+  ${counts.length?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Сколько</div><div class="chips">${counts.map(n=>`<button class="${picker.n===n?'on':''}" data-a="pn" data-v="${n}">${n?n:'Все '+ids.length}</button>`).join('')}</div>`:''}
+  ${picker.mode==='exam'?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Время на весь экзамен</div><div class="chips">${[15,30,60,90].map(m=>`<button class="${picker.m===m?'on':''}" data-a="pm" data-v="${m}">${m} мин</button>`).join('')}</div><div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Как на настоящем экзамене: ответы и пояснения покажутся только в конце.</div>`:''}
+  ${picker.mode==='train'?'<div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Умная подборка: сначала ошибки и вопросы, у которых подошёл срок, потом новые.</div>':''}
+  ${recUI}
+  <button class="btn pri" data-a="pgo">${ic('play','width:18px;height:18px')}${picker.mode==='king'?'В бой · '+(picker.bot==='now'?'Двойник':picker.bot==='snap'?'Ты от '+fmtDate(S.snap.at):BOTS[picker.bot].n):'Начать'+(picker.mode==='survival'?' · '+picker.lives+' '+pl(picker.lives,'жизнь','жизни','жизней'):picker.mode==='exam'||(bz&&picker.kind==='total')?' · '+picker.m+' мин':bz?' · '+picker.sec+' сек':' · '+bName(picker.b))}</button></div>`}
+function vQuiz(){if(sess.mode==='exam')return vExam();
+  const id=cur(),q=byId(id),M=MODES[sess.mode]||MODES.train,given=sess.ans[id],done=given!==undefined,ord=sess.order[id];
+  const s=S.st[id]||{lv:0,bad:0};const showFb=done&&M.fb!==false;
+  const pct=Math.round((sess.i+(done?1:0))/sess.list.length*100);
+  let head=`<div class="top"><button class="sq" data-a="quit" aria-label="Выйти">${ic('x')}</button>`;
+  if(sess.per){const rem=done?(sess.qLeft||0):Math.max(0,sess.qEnd-Date.now());const w=rem/(sess.per*1000)*100;
+    head+=`<div class="tbar ${rem<2000?'low':''}" id="tb" role="timer" aria-label="Осталось времени"><i style="--w:${w}%;width:${w}%;animation-duration:${done?0:rem}ms;${done?'animation:none':''}"></i></div><span class="muted" style="font-size:14px;font-weight:700">${sess.i+1}/${sess.list.length}</span>`}
+  else if(sess.mode==='survival')head+=`<div class="hearts" style="flex:1">${Array.from({length:sess.maxL},(_,k)=>k).map(k=>`<svg class="ic ${k<sess.lives?'':'off'}" viewBox="0 0 24 24" aria-hidden="true">${I.heart}</svg>`).join('')}<span class="muted" style="font-size:13px;font-weight:700;margin-left:6px">${sess.i+1}-й вопрос</span></div>`;
+  else head+=`<div class="bar"><i style="width:${pct}%"></i></div><span class="muted" style="font-size:14px;font-weight:700">${sess.i+1}/${sess.list.length}</span>`;
+  if(sess.end)head+=`<span class="timer" id="tm" aria-live="off">${timeLeft()}</span>`;
+  head+=`<button class="star ${S.bm[id]?'on':''}" data-a="bm" data-v="${id}" aria-label="${S.bm[id]?'Убрать из закладок':'В закладки'}" aria-pressed="${!!S.bm[id]}">${ic('star','width:22px;height:22px')}</button></div>`;
+  let board='';if(sess.mode==='king'){const prev=sess.list.slice(0,sess.i+(done?1:0));const [you,bot]=kSum(prev);    board=`<div class="glass" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-color:var(--by)"><span style="display:flex;align-items:center;gap:8px;font-weight:800">${ic('user','width:18px;height:18px;color:var(--mt)')}Ты</span><span style="font-size:22px;font-weight:800">${fmt(you)} : ${fmt(bot)}</span><span style="display:flex;flex-direction:column;align-items:flex-end"><span style="display:flex;align-items:center;gap:6px;font-weight:800">${esc(sess.bn)}${ic(sess.twin?'user':'robot','width:18px;height:18px;color:var(--at)')}</span><span id="botst" style="font-size:12px;font-weight:700;color:${sess.bDone[id]?'var(--at)':'var(--mu2)'}">${done?(sess.bAns[id].ok?'верно':'ошибся'):sess.bDone[id]?'ответил':'думает…'}</span></span></div>`}
+  const tags=`<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="background:var(--tg);color:var(--mt)">${esc(sess.label)}</span>${sess.label===q.t?'':`<span class="chip" style="background:var(--sf2);color:var(--tx3)">${esc(q.t)}</span>`}${isNew(id)&&!done?'<span class="chip" style="background:var(--tb);color:var(--bt)">новый</span>':''}${s.bad&&!done?`<span class="chip" style="background:var(--tr);color:var(--rt)">ошибался ${s.bad} ${pl(s.bad,'раз','раза','раз')}</span>`:''}</div>`;
+  const opts=ord.map((k,pos)=>{let cls='';let tag='';
+    if(showFb){if(k===q.a){cls='ok';tag='<span style="font-size:12px;font-weight:800;color:var(--mt)">верно</span>'}else if(k===given){cls='bad';tag='<span style="font-size:12px;font-weight:800;color:var(--rt)">твой</span>'}else cls='dim'}
+    else if(done&&k===given)cls='pick';
+    const L=showFb&&k===q.a?ic('check','width:16px;height:16px;stroke-width:3'):showFb&&k===given?ic('x','width:16px;height:16px;stroke-width:3'):'АБВГД'[pos];
+    return `<button class="opt ${cls}" data-a="ans" data-v="${k}" ${done?'aria-disabled="true"':''}><span class="let">${L}</span><span style="flex:1">${esc(q.o[k])}</span>${tag}</button>`}).join('');
+  let sheet='';
+  if(showFb){const ok=given===q.a,to=given===-1;
+    if(M.fb===true){sheet=`<div class="sheet" style="background:${ok?'var(--tg2)':'var(--tr3)'};border-top:1px solid ${ok?'var(--bgr)':'var(--br)'}">
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:32px;height:32px;border-radius:16px;background:${ok?'#4FC99D':'#D2495B'};color:${ok?'#06281C':'#fff'};display:flex;align-items:center;justify-content:center">${ic(ok?'check':'x','width:17px;height:17px;stroke-width:3')}</span><span style="font-size:20px;font-weight:800">${ok?'Верно! Запоминаешь':'Неправильно'}</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div class="lv">${[1,2,3,4,5].map(k=>`<i class="${k<=s.lv?'on':''}" style="${ok?'':'background:'+(k<=s.lv?'#D2495B':'')}"></i>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mu)"><span>Уровень ${s.lv} из 5 · «${LV[s.lv]}»</span><span style="display:flex;align-items:center;gap:4px">${ic('clock','width:15px;height:15px')}${ok&&IV[s.lv]?`снова через ${IV[s.lv]} ${pl(IV[s.lv],'день','дня','дней')}`:'повторим сегодня'}</span></div></div>
+      ${sess.showWhy?`<div class="why"><b style="color:var(--mt);display:flex;align-items:center;gap:6px;margin-bottom:4px">${ic('bulb','width:16px;height:16px')}Почему так?</b>${whyH(q)}</div>`:''}
+      <div style="display:flex;gap:10px">${sess.showWhy?'':`<button class="btn sec2" data-a="why" style="flex:1">${ic('bulb','width:18px;height:18px')}Почему так?</button>`}<button class="btn ${ok?'pri':'red'}" data-a="next" style="flex:1">${sess.i>=sess.list.length-1?'Итоги':'Дальше'}</button></div></div>`}
+    else{sheet=`<div style="text-align:center;font-size:18px;font-weight:800;color:${ok?'var(--mt)':'var(--rt)'};margin-top:auto">${ok?'Верно!':to?'Время вышло':'Неправильно'}${sess.mode==='survival'&&!ok?` · жизней: ${Math.max(0,sess.lives)}`:''}${sess.mode==='king'?(()=>{const [Y,B,yt,bt]=kPts(id);const sec=t=>t>=1e9?'—':(t/1000).toFixed(1).replace('.',',')+' с';return `<div style="display:flex;justify-content:center;gap:10px;margin-top:8px;font-size:14px;font-weight:700"><span style="padding:6px 10px;border-radius:10px;background:var(--tg);color:var(--mt)">Ты +${fmt(Y)} · ${sec(yt)}</span><span style="padding:6px 10px;border-radius:10px;background:var(--ta);color:var(--at)">${esc(sess.bn)} +${fmt(B)} · ${sec(bt)}</span></div>${Y%1||B%1?`<div class="muted" style="font-size:12px;font-weight:700;margin-top:4px">+0,5 за самый быстрый верный ответ</div>`:''}`})():''}</div>`}}
+  const examNote=sess.mode==='exam'?`<div class="muted" style="text-align:center;font-size:13px;font-weight:600">Ответы и пояснения — в конце</div>`:'';
+  const qs=quitSheet?`<div style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:8" data-a="qstay"></div><div class="sheet" role="dialog" aria-label="Выйти из тренировки" style="z-index:9;background:var(--sh);border-top:1px solid var(--ln)"><b style="font-size:19px">Выйти из тренировки?</b><div class="muted" style="font-size:14px;font-weight:600;line-height:1.45">Можно продолжить позже с этого же места — кнопка будет на главной.</div><button class="btn pri" data-a="qlater">Продолжить позже</button><button class="btn sec2" data-a="qend">Завершить и посмотреть разбор</button><button class="btn sec2" data-a="qstay" style="border:0;background:none;color:var(--mu)">Остаться</button></div>`:'';
+  return `<main class="scr" style="padding-bottom:${showFb&&M.fb===true?(sess.showWhy?420:250):40}px">${qs}${head}${board}<div style="display:flex;flex-direction:column;gap:10px">${tags}<div class="q">${esc(q.q)}</div></div><div style="display:flex;flex-direction:column;gap:9px">${opts}</div>${examNote}${sheet}</main>`}
+
 function vExam(){
-  const s=sess,n=s.ids[s.i],q=Q[n-1],ch=s.ans[n],perm=s.order[n],cnt=Object.keys(s.ans).length;
-  const opts=perm.map((oi,k)=>`<button class="opt ${ch===oi?'sel':''}" data-a="pick" data-v="${oi}" ${ch!==undefined?'disabled':''}><span class="lt">${L[k]}</span><span class="tx">${esc(q.o[oi])}</span></button>`).join('');
-  const left=(s.end-Date.now())/1000;
-  return `<div class="wrap" style="padding-bottom:40px">
-  <div class="top"><button class="iconbtn" data-a="quit" aria-label="Выйти">${ic('x','width:24px;height:24px')}</button><span style="flex:1;display:flex;justify-content:center"><span class="pill" style="background:var(--warn);color:var(--warnt);font-size:22px;padding:6px 16px">${ic('clock','width:22px;height:22px')}<span id="tm">${fmt(left)}</span></span></span><button class="btn w" data-a="sheet" data-v="submit" style="width:auto;min-height:44px;font-size:15px;padding:0 14px">Сдать</button></div>
-  <div class="track" style="height:8px"><i id="tbar" style="width:${Math.max(0,left/(s.min*60))*100}%;background:#D98A2B"></i></div>
-  <div style="display:flex;flex-direction:column;gap:6px"><span class="small mute" style="font-weight:900">Вопрос ${s.i+1} из ${s.ids.length}</span><p class="q" style="font-size:20px">${esc(q.q)}</p></div>
-  <div style="display:flex;flex-direction:column;gap:10px">${opts}</div>
-  <div style="display:flex;gap:10px"><button class="btn w" data-a="ex" data-v="-1" ${s.i?'':'disabled style="opacity:.5"'}>${ic('back')}Назад</button><button class="btn w" data-a="ex" data-v="1" ${s.i<s.ids.length-1?'':'disabled style="opacity:.5"'}>Далее${ic('chev')}</button></div>
-  <p class="small mute" style="text-align:center;margin:0">Результат и пояснения покажутся в конце</p>
-  <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between" class="small mute"><span>Навигация</span><span>отвечено ${cnt} из ${s.ids.length}</span></div>
-  <div class="nav">${s.ids.map((m,k)=>`<button data-a="jump" data-v="${k}" class="${k===s.i?'c':s.ans[m]!==undefined?'a':''}" aria-label="Вопрос ${k+1}">${k+1}</button>`).join('')}</div></div>
-</div>`;
-}
-function vRes(){
-  const s=sess,pct=s.total?Math.round(s.correct/s.total*100):0,C=2*Math.PI*70;
-  const head=s.mode==='blitz'?(s.newRec?'Новый рекорд!':'Время вышло!'):s.mode==='surv'?(s.newRec?'Новый рекорд!':'Игра окончена'):pct>=90?'Отличный результат!':pct>=70?'Хороший результат':pct>=50?'Неплохо, есть что подтянуть':'Нужно повторить';
-  const col=pct>=70?'var(--bar)':pct>=50?'#D98A2B':'#B24A3F';
-  const time=fmt((s.t1-s.t0)/1000);
-  const wl=s.wrong.map(n=>{const q=Q[n-1],c0=s.ans[n],c=c0<0?undefined:c0,perm=s.order[n];return `<details class="card" style="padding:12px 14px"><summary style="display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;min-height:32px"><span style="width:28px;height:28px;border-radius:9px;background:var(--badbg);color:var(--bad);display:flex;align-items:center;justify-content:center;flex:none">${ic('x','width:15px;height:15px;stroke-width:3')}</span><span style="flex:1">Вопрос № ${n}</span><span class="small mute">${c===undefined?'—':L[perm.indexOf(c)]} → <b style="color:var(--good)">${L[perm.indexOf(q.a)]}</b></span></summary>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><p style="margin:0;font-weight:900">${esc(q.q)}</p>${c===undefined?'<p class="small mute" style="margin:0">Без ответа</p>':`<p class="small" style="margin:0;color:var(--bad)">Твой ответ: ${esc(q.o[c])}</p>`}<div class="ans">${ic('chk','width:18px;height:18px;margin-top:2px')}<span>${esc(q.o[q.a])}</span></div><p class="small mute" style="margin:0">${esc(q.e)}</p></div></details>`}).join('');
-  return `<div class="wrap" style="padding-bottom:40px">
-  <div class="top"><button class="iconbtn" data-a="home" aria-label="На главную">${ic('x','width:24px;height:24px')}</button></div>
-  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
-    <div class="ring"><svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="${pct}%"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--trk)" stroke-width="14"/><circle cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 85 85)"/></svg><div>${pct}%</div></div>
-    <h1 style="font-size:26px">${head}</h1>
-    <div class="mute">${s.correct} из ${s.total} верно · ${esc(s.label)}</div>
-  </div>
-  <div class="stat3">
-    <div style="background:var(--t2);border-color:var(--t2s)"><b>${time}</b><span class="mute">время</span></div>
-    <div style="background:var(--t3);border-color:var(--t3s)"><b>${s.mode==='blitz'?(S.rec[s.rk]||0):s.mode==='surv'?S.rec.surv:s.best}</b><span class="mute">${s.mode==='blitz'||s.mode==='surv'?'рекорд':'лучшая серия'}</span></div>
-    <div style="background:var(--t4);border-color:var(--t4s)"><b style="color:var(--bad)">${s.wrong.length}</b><span class="mute">ошибок</span></div>
-  </div>
-  ${s.wrong.length?`<h2 style="font-size:17px;margin-top:4px">Разбор ошибок</h2><div style="display:flex;flex-direction:column;gap:10px">${wl}</div>`:`<p style="text-align:center;margin:0" class="mute">Ни одной ошибки</p>`}
-  <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
-    ${s.wrong.length?`<button class="btn r" data-a="retry">${ic('redo')}Повторить ошибки (${s.wrong.length})</button>`:''}
-    <button class="btn" data-a="again">Пройти заново</button>
-    <button class="btn w" data-a="home">На главную</button>
-  </div>
-</div>`;
-}
-function learnList(){
-  const ql=learn.q.trim().toLowerCase();
-  let list=learn.b<0||ql?Q:Q.slice(learn.b*BS,(learn.b+1)*BS);
-  if(ql)list=list.filter(q=>(q.q+' '+q.o.join(' ')+' '+q.n).toLowerCase().includes(ql));
-  if(!list.length)return `<p class="mute" style="text-align:center">Ничего не найдено</p>`;
-  return list.map(q=>{const show=!learn.hide||learn.open[q.n];return `<div class="card lc">
-    <div style="display:flex;gap:10px;align-items:flex-start"><span class="pill" style="background:var(--t2);color:var(--selb);padding:2px 8px;font-size:13px;flex:none">${q.n}</span><span style="font-weight:800;line-height:1.35;flex:1">${esc(q.q)}</span><button data-a="lfav" data-v="${q.n}" aria-label="Избранное" style="color:${isFav(q.n)?'#D98A2B':'var(--mute)'};width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center">${ic('star',isFav(q.n)?'fill:currentColor;width:18px;height:18px':'width:18px;height:18px')}</button></div>
-    ${show?`<button class="ans" data-a="lopen" data-v="${q.n}">${ic('chk','width:18px;height:18px;margin-top:2px')}<span>${esc(q.o[q.a])}</span></button>
-    ${learn.why[q.n]?`<div class="why"><b>${ic('bulb','width:18px;height:18px')}Почему так</b><p>${esc(q.e)}</p>${q.f?`<div class="note">Сверь с методичкой: ${esc(q.f)}</div>`:''}<button data-a="lwhy" data-v="${q.n}" class="wbtn">Свернуть</button></div>`:`<button data-a="lwhy" data-v="${q.n}" class="wbtn">${ic('bulb','width:17px;height:17px')}Почему так?</button>`}`:`<button class="ans h" data-a="lopen" data-v="${q.n}">Показать ответ</button>`}
-  </div>`}).join('');
-}
+  const id=cur(),q=byId(id),given=sess.ans[id],ord=sess.order[id],n=sess.list.length;
+  const answered=sess.list.filter(x=>sess.ans[x]!==undefined).length;
+  const fl=!!sess.flag[id];
+  let h=`<div class="top"><button class="sq" data-a="quit" aria-label="Выйти">${ic('x')}</button><span class="timer" id="tm" style="${sess.end-Date.now()<60000?'background:var(--tr);color:var(--rt)':''}">${timeLeft()}</span><span style="flex:1"></span><button data-a="grid" style="font-size:14px;font-weight:800;padding:8px 12px;border-radius:12px;background:var(--sf);border:1px solid var(--ln)">${answered}/${n} ${ic('map','width:16px;height:16px;vertical-align:-3px')}</button><button data-a="submit" style="font-size:14px;font-weight:800;padding:8px 14px;border-radius:12px;background:#4FC99D;color:#06281C">Сдать</button></div>`;
+  h+=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px;font-weight:700">Вопрос ${sess.i+1} из ${n}</span>${fl?'<span class="chip" style="background:var(--ta);color:var(--at)">сомневаюсь</span>':''}</div><div class="q">${esc(q.q)}</div>`;
+  h+=`<div style="display:flex;flex-direction:column;gap:9px">${ord.map((k,pos)=>`<button class="opt ${k===given?'pick':''}" data-a="ans" data-v="${k}" aria-pressed="${k===given}"><span class="let">${'АБВГД'[pos]}</span><span style="flex:1">${esc(q.o[k])}</span></button>`).join('')}</div>`;
+  h+=`<div class="muted" style="text-align:center;font-size:13px;font-weight:600">Ответ можно поменять до сдачи. Пояснения — в конце.</div>`;
+  h+=`<div style="position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--nav2);border-top:1px solid var(--ln4);padding:10px 20px calc(14px + env(safe-area-inset-bottom))"><div style="max-width:440px;margin:0 auto;display:flex;gap:10px"><button class="btn sec2" data-a="prev" aria-label="Предыдущий вопрос" style="width:54px;flex-shrink:0;${sess.i?'':'opacity:.4'}">${ic('back')}</button><button class="btn sec2" data-a="flag" aria-pressed="${fl}" style="flex:1;font-size:15px;${fl?'border-color:#F0A040;color:var(--at)':''}">${ic('flag','width:18px;height:18px')}${fl?'Снять отметку':'Сомневаюсь'}</button><button class="btn sec2" data-a="fwd" aria-label="Следующий вопрос" style="width:54px;flex-shrink:0;${sess.i<n-1?'':'opacity:.4'}">${ic('chev')}</button></div></div>`;
+  if(gridSheet){h+=`<div style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:8" data-a="gclose"></div><div class="sheet" role="dialog" aria-label="Все вопросы" style="z-index:9;background:var(--sh);border-top:1px solid var(--ln)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Все вопросы</b><button class="sq" data-a="gclose" aria-label="Закрыть">${ic('x')}</button></div>
+    <div class="legend"><span><i style="background:#4FC99D"></i>отвечен</span><span><i style="background:#F0A040"></i>сомневаюсь</span><span><i style="background:var(--sf3)"></i>без ответа</span></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${sess.list.map((x,i)=>{const a=sess.ans[x]!==undefined,f=sess.flag[x];return `<button data-a="jump" data-v="${i}" aria-label="Вопрос ${i+1}" style="height:44px;border-radius:12px;font-weight:800;font-size:14px;text-align:center;background:${f?'var(--ty3)':a?'var(--tg)':'var(--sf4)'};color:${f?'var(--at)':a?'var(--mt)':'var(--mu)'};border:2px solid ${i===sess.i?'var(--tx)':f?'var(--by)':a?'var(--bgr)':'transparent'}">${i+1}</button>`}).join('')}</div>
+    <button class="btn pri" data-a="submit">Сдать экзамен</button></div>`}
+  return `<main class="scr" style="padding-bottom:100px">${h}</main>`}
+function vResult(){
+  const ids=sess.list.filter(id=>sess.ans[id]!==undefined);const ok=ids.filter(id=>sess.ans[id]===byId(id).a);const wrong=ids.filter(id=>sess.ans[id]!==byId(id).a);
+  const p=ids.length?Math.round(ok.length/ids.length*100):0;
+  const per={};ids.forEach(id=>{const t=byId(id).t;per[t]=per[t]||[0,0];per[t][1]++;if(sess.ans[id]===byId(id).a)per[t][0]++});
+  const mins=Math.round((Date.now()-sess.start)/1000);
+  const title=sess.mode==='king'?(sess.crown?'Ты — царь горы!':sess.win===1?`Победа ${fmt(sess.you)} : ${fmt(sess.botS)}!`:sess.win===0?`Ничья ${fmt(sess.you)} : ${fmt(sess.botS)}`:`Поражение ${fmt(sess.you)} : ${fmt(sess.botS)}`):sess.newRec?`Новый рекорд: ${ok.length}!`:sess.rk&&sess.mode==='blitz'?`Верных: ${ok.length} · рекорд ${S.rec[sess.rk]||0}`:sess.mode==='survival'?`Продержался: ${ok.length} ${pl(ok.length,'вопрос','вопроса','вопросов')}`:p>=80?'Отличный результат!':p>=50?'Неплохо, есть что подтянуть':'Будем повторять';
+  return `<main class="scr">
+  <div class="top"><button class="sq" data-a="nav" data-v="home" aria-label="На главную">${ic('back')}</button><h1 class="h2">Разбор · ${esc(sess.label)}</h1></div>
+  <div class="glass" style="padding:16px;display:flex;align-items:center;gap:16px">${ring(p,84,p+'%')}<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:18px">${title}</b><span class="muted" style="font-size:14px;font-weight:600">${ok.length} из ${ids.length} верно · ${Math.floor(mins/60)}:${String(mins%60).padStart(2,'0')}</span></div></div>
+  ${sess.mode==='king'?`<div class="glass" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-color:var(--by)"><div style="display:flex;align-items:center;justify-content:space-between"><b>Ты</b><b style="font-size:24px">${fmt(sess.you)} : ${fmt(sess.botS)}</b><b>${esc(sess.bn)}</b></div>${sess.crown?`<div style="display:flex;align-items:center;gap:8px;color:var(--at);font-weight:800">${ic('crown')}Корона твоя! Всего корон: ${S.king.crowns}</div>`:sess.unlocked?`<div style="color:var(--mt);font-weight:800">Открыт новый соперник: ${esc(sess.unlocked)}</div>`:sess.twin?`<div style="font-weight:700;color:${sess.win===1?'var(--mt)':'var(--mu)'}">${sess.win===1?(sess.twin==='snap'?'Ты стал лучше, чем был тогда!':'Сегодня ты сильнее себя обычного!'):sess.win===0?'Ровно как обычно. Подтяни ошибки — и обгонишь.':(sess.twin==='snap'?'Тогда ты отвечал лучше. Повтори слабые темы.':'Двойник сильнее: сегодня ты отвечаешь хуже обычного.')}</div>`:sess.win===-1?'<div class="muted" style="font-weight:700">Бот оказался сильнее. Разбери ошибки и бери реванш.</div>':''}
+  <div style="display:flex;gap:10px"><button class="btn sec2" data-a="kgo" data-v="${sess.twin?'t'+sess.twin:sess.bot}" style="flex:1">Реванш</button>${sess.win===1&&sess.bot>=0&&sess.bot<BOTS.length-1?`<button class="btn pri" data-a="kgo" data-v="${sess.bot+1}" style="flex:1">Следующий</button>`:''}</div></div>`:''}
+  <div style="display:flex;gap:6px;flex-wrap:wrap">${Object.entries(per).map(([t,[a,b]])=>`<span class="chip" style="background:${a===b?'var(--tg)':a/b<.6?'var(--tr)':'var(--ta)'};color:${a===b?'var(--mt)':a/b<.6?'var(--rt)':'var(--at)'}">${esc(t)} ${a}/${b}</span>`).join('')}</div>
+  ${wrong.length?`<div class="sec">Ошибки · ${wrong.length} <small>ушли в повторение</small></div>`+wrong.map(id=>errCard(id,sess.ans[id])).join(''):`<div class="empty">Без ошибок! Вопросы поднялись на уровень выше и вернутся позже.</div>`}
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">${wrong.length?`<button class="btn red" data-a="redo">${ic('repeat','width:18px;height:18px')}Повторить ошибки</button>`:''}<button class="btn sec2" data-a="nav" data-v="home">На главную</button></div>
+</main>`+nav()}
+function errCard(id,given){const q=byId(id),s=S.st[id]||{bad:0};const open=learn.open['r'+id];
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="min-width:28px;height:28px;padding:0 6px;border-radius:9px;background:var(--sf2);color:var(--mt);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">${q.num}</span><b style="font-size:15px;line-height:1.35">${esc(q.q)}</b></span><button class="star ${S.bm[id]?'on':''}" data-a="bm" data-v="${id}" aria-label="${S.bm[id]?'Убрать из закладок':'В закладки'}" aria-pressed="${!!S.bm[id]}">${ic('star')}</button></div>
+  <div class="row" style="color:var(--rt)">${ic('x','width:16px;height:16px;stroke-width:3;margin-top:1px')}<span>${given===-1?(sess.mode==='exam'?'без ответа':'не успел ответить'):esc(q.o[given])}</span></div>
+  <div class="row" style="color:var(--mt)">${ic('check','width:16px;height:16px;stroke-width:3;margin-top:1px')}<span>${esc(q.o[q.a])}</span></div>
+  ${open?`<div class="why">${whyH(q)}</div>`:''}
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="chip" style="background:var(--tr);color:var(--rt)">${s.bad>=2?s.bad+'-я ошибка':'впервые'}</span><button data-a="open" data-v="r${id}" style="font-size:13px;font-weight:800;color:var(--mt);display:flex;align-items:center;gap:4px;min-height:36px">${ic('bulb','width:16px;height:16px')}${open?'Скрыть':'Почему так?'}</button></div></div>`}
+
+function vMap(){
+  const infos=TOPICS.map(topicInfo);const all=Q.map(q=>q.id);
+  const weakT=infos.filter(i=>i.seen&&level(i)<=2).map(i=>i.t);
+  return `<main class="scr">
+  <div><div class="muted" style="font-size:14px;font-weight:600">${Q.length} вопросов · ${TOPICS.length} тем · освоено ${mastery(all)}%</div><h1 class="h2" style="margin-top:2px">Карта знаний</h1></div>
+  ${(()=>{const days=[];for(let i=13;i>=0;i--){const d=today()-i*DAY;days.push([d,(S.hist||{})[d]])}const any=days.some(x=>x[1]);
+    const bars=days.map(([d,h],i)=>{const p=h?Math.round(h.ok/h.n*100):0;const H=h?Math.max(6,p*0.9):3;const c=!h?'var(--sf3)':p>=80?'#4FC99D':p>=60?'#E0A040':'#D2495B';const wd=new Date(d).toLocaleDateString('ru-RU',{weekday:'short'}).slice(0,2);return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px" title="${new Date(d).toLocaleDateString('ru-RU')}: ${h?p+'% из '+h.n:'нет ответов'}"><span style="font-size:10px;font-weight:700;color:var(--mu);height:12px">${h?p:''}</span><div style="height:90px;width:100%;display:flex;align-items:flex-end"><div style="width:100%;height:${H}px;border-radius:5px;background:${c}"></div></div><span style="font-size:10px;font-weight:700;color:${i===13?'var(--mt)':'var(--mu)'}">${i===13?'сег':wd}</span></div>`}).join('');
+    const last7=days.slice(7).filter(x=>x[1]),prev7=days.slice(0,7).filter(x=>x[1]);const av=a=>a.length?Math.round(a.reduce((s,x)=>s+x[1].ok,0)/a.reduce((s,x)=>s+x[1].n,0)*100):null;const A=av(last7),B=av(prev7);
+    return `<div class="glass" style="padding:14px 14px 10px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">Точность по дням</b><span style="font-size:13px;font-weight:700;color:${A!==null&&B!==null&&A>=B?'var(--mt)':'var(--mu)'}">${A===null?'2 недели':B===null?'за неделю '+A+'%':(A>=B?'▲ ':'▼ ')+A+'% (было '+B+'%)'}</span></div>${any?`<div role="img" aria-label="Процент верных ответов по дням за 2 недели" style="display:flex;gap:4px">${bars}</div>`:'<div class="muted" style="font-size:13px;font-weight:600;padding:16px 0;text-align:center">Здесь появится график, когда начнёшь отвечать</div>'}</div>`})()}
+  <div class="legend">${[[4,'выучено'],[3,'хорошо'],[2,'средне'],[1,'слабо'],[0,'не начато']].map(([l,t])=>`<span><i style="background:${PAL[l][0]}"></i>${t}</span>`).join('')}</div>
+  <div class="grid2">${infos.map(i=>{const l=level(i),P=PAL[l];return `<button class="mt" data-a="rec" data-k="topic" data-v="${esc(i.t)}" style="background:linear-gradient(150deg,${P[1]},var(--g0));border:1px solid ${P[2]}"><span style="display:flex;justify-content:space-between;gap:6px;width:100%"><b>${esc(i.t)}</b>${l===1?'<span class="chip" style="background:#D2495B;color:#fff;padding:1px 7px;font-size:11px">слабо</span>':''}</span><span class="muted" style="font-size:12px;font-weight:600">${i.seen}/${i.ids.length} начато${i.a!==null?' · '+i.a+'% верно':''}</span><span style="display:flex;align-items:center;gap:8px;width:100%"><span class="mbar"><i style="width:${i.m}%;background:${P[0]}"></i></span><b style="color:${l?P[0]:'var(--mu2)'}">${i.seen?i.m+'%':'—'}</b></span></button>`}).join('')}</div>
+  <button class="btn red" data-a="weak" ${weakT.length?'':'style="opacity:.5"'}>${ic('target','width:18px;height:18px')}Тренировать слабые темы${weakT.length?' · '+weakT.length:''}</button>
+  <div class="muted" style="font-size:13px;font-weight:600;line-height:1.5">Освоение — это уровень вопросов от 0 до 5. Правильный ответ поднимает уровень и отодвигает повтор (1 → 3 → 7 → 14 → 30 дней), ошибка сбрасывает на 1.</div>
+  <div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:15px">Оформление</b><div class="chips">${[['dark','Тёмная'],['light','Светлая'],['auto','Как в телефоне']].map(([k,l])=>`<button class="${(S.theme||'dark')===k?'on':''}" data-a="thm" data-v="${k}">${l}</button>`).join('')}</div></div>
+  <button class="btn sec2" data-a="reset" style="color:var(--rt)">${ic('trash','width:18px;height:18px')}Сбросить прогресс</button>
+</main>`+nav()}
+
 function vLearn(){
-  const chips=[[-1,'Все']].concat([...Array(nb())].map((_,b)=>[b,bName(b)]));
-  return `<div class="wrap">
-  <h1 style="font-size:26px">Учить вопросы</h1>
-  <div class="scrollx">${chips.map(([b,n])=>`<button class="chip ${learn.b===b?'on':''}" data-a="lb" data-v="${b}">${n}</button>`).join('')}</div>
-  <label class="search">${ic('search')}<input id="ls" type="search" placeholder="Поиск по вопросам" value="${esc(learn.q)}" autocomplete="off"></label>
-  <div style="display:flex;justify-content:space-between;align-items:center"><span class="small mute" id="lcnt"></span><button data-a="lhide" style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;min-height:44px">Скрыть ответы<span class="sw ${learn.hide?'on':''}"><i></i></span></button></div>
-  <div id="ll" style="display:flex;flex-direction:column;gap:12px">${learnList()}</div>
-</div>${tabs()}`;
-}
-function vStats(){
-  const t=totals();
-  return `<div class="wrap">
-  <h1 style="font-size:26px">Статистика</h1>
-  <div class="stat3">
-    <div style="background:var(--t1);border-color:var(--t1s)"><b>${t.ans}</b><span class="mute">из ${Q.length} пройдено</span></div>
-    <div style="background:var(--t2);border-color:var(--t2s)"><b>${t.acc}%</b><span class="mute">точность</span></div>
-    <div style="background:var(--t4);border-color:var(--t4s)"><b style="color:var(--bad)">${S.miss.length}</b><span class="mute">в ошибках</span></div>
-  </div>
-  <h2 style="font-size:17px">По блокам</h2>
-  <div class="card" style="overflow:hidden">${[...Array(nb())].map((_,b)=>{const x=bStat(b),p=Math.round(x.ok/x.n*100);return `<button class="row" data-a="tb" data-v="${b}"><span style="width:70px;font-weight:900">${bName(b)}</span><span class="track" style="flex:1;height:10px"><i style="width:${p}%;background:${p>=75?'var(--bar)':p>0?'#D98A2B':'var(--trk)'}"></i></span><span class="small" style="width:66px;text-align:right;font-weight:900">${x.a?p+'%':'новый'}</span></button>`}).join('')}</div>
-  <p class="small mute" style="margin:-8px 0 0">Процент — сколько вопросов блока отвечено верно в последний раз.</p>
-  <h2 style="font-size:17px">Рекорды</h2>
-  <div class="stat3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div style="background:var(--t3);border-color:var(--t3s)"><b>${Math.max(S.rec.bq3||0,S.rec.bq5||0,S.rec.bq10||0,S.rec.bt1||0,S.rec.bt3||0,S.rec.bt5||0)}</b><span class="mute">лучший блиц, верных</span></div>
-    <div style="background:var(--t4);border-color:var(--t4s)"><b>${S.rec.surv}</b><span class="mute">выживание, верных</span></div>
-  </div>
-  <h2 style="font-size:17px">Настройки</h2>
-  <div class="card" style="overflow:hidden">
-    <button class="row" data-a="shuf"><span style="flex:1">Перемешивать варианты ответов</span><span class="sw ${S.shuf?'on':''}"><i></i></span></button>
-    <button class="row" data-a="sheet" data-v="reset" style="color:var(--bad)">${ic('redo')}<span style="flex:1">Сбросить прогресс</span></button>
-  </div>
-  <p class="small mute" style="margin:0">Прогресс хранится в этом браузере на этом устройстве.</p>
-</div>${tabs()}`;
-}
-function vSheet(){
-  if(!sheet)return '';
-  let h='';const T=sheet.t;
-  if(T==='train'){
-    h=`<h2>Тренировка</h2><p class="mute" style="margin:-6px 0 0">После каждого ответа — пояснение</p>
-    <div class="card" style="overflow:hidden">${[...Array(nb())].map((_,b)=>{const x=bStat(b);return `<button class="row" data-a="go" data-v="blk${b}"><span style="flex:1"><b style="font-weight:900">Вопросы ${bName(b)}</b><br><span class="small mute">${x.a?`пройдено ${x.a} из ${x.n}`:'ещё не начат'}</span></span>${ic('chev')}</button>`}).join('')}
-    <button class="row" data-a="go" data-v="all"><span style="flex:1"><b style="font-weight:900">Все ${Q.length} вопросов</b><br><span class="small mute">по порядку</span></span>${ic('chev')}</button></div>`;
-  }else if(T==='rand'){
-    h=`<h2>Случайные вопросы</h2><p class="mute" style="margin:-6px 0 0">Сколько взять из всех ${Q.length}?</p>
-    <div class="chips">${[20,50,100,200].filter(k=>k<=Q.length).map(k=>`<button class="chip ${sheet.k===k?'on':''}" data-a="sk" data-v="${k}">${k}</button>`).join('')}</div>
-    <button class="btn" data-a="go" data-v="rand">Начать · ${sheet.k} вопросов</button>`;
-  }else if(T==='exam'){
-    h=`<h2>Экзамен</h2><p class="mute" style="margin:-6px 0 0">Без подсказок, правильные ответы — в конце</p>
-    <div class="small mute">Вопросов</div><div class="chips">${[25,50,100,200].filter(k=>k<=Q.length).map(k=>`<button class="chip ${sheet.k===k?'on':''}" data-a="sk" data-v="${k}">${k}</button>`).join('')}</div>
-    <div class="small mute">Время</div><div class="chips">${[15,30,60,90].map(m=>`<button class="chip ${sheet.m===m?'on':''}" data-a="sm" data-v="${m}">${m} мин</button>`).join('')}</div>
-    <button class="btn" data-a="go" data-v="exam">Начать экзамен</button>`;
-  }else if(T==='blitz'){
-    const per=sheet.kind==='per',rk=per?'bq'+sheet.sec:'bt'+sheet.m,rec=S.rec[rk]||0;
-    h=`<h2>Блиц</h2>
-    <div class="chips"><button class="chip ${per?'on':''}" data-a="bkind" data-v="per">Секунды на ответ</button><button class="chip ${per?'':'on'}" data-a="bkind" data-v="total">Общее время</button></div>
-    ${per?`<p class="mute" style="margin:0">На каждый вопрос — несколько секунд. Не успел — засчитывается ошибка.</p>
-      <div class="small mute">Секунд на вопрос</div><div class="chips">${[3,5,10].map(x=>`<button class="chip ${sheet.sec===x?'on':''}" data-a="bsec" data-v="${x}">${x} сек</button>`).join('')}</div>
-      <div class="small mute">Вопросов</div><div class="chips">${[20,50,100].filter(k=>k<=Q.length).map(k=>`<button class="chip ${sheet.k===k?'on':''}" data-a="sk" data-v="${k}">${k}</button>`).join('')}</div>`
-    :`<p class="mute" style="margin:0">Ответь верно на как можно больше вопросов, пока не кончилось время.</p>
-      <div class="small mute">Время</div><div class="chips">${[1,3,5].map(m=>`<button class="chip ${sheet.m===m?'on':''}" data-a="sm" data-v="${m}">${m} мин</button>`).join('')}</div>`}
-    ${rec?`<p class="small" style="margin:0;color:var(--warnt)">Твой рекорд здесь: ${rec} верных</p>`:''}
-    <button class="btn" data-a="go" data-v="blitz">Начать</button>`;
-  }else if(T==='more'){
-    const it=(a,c,bg,i,n,sub)=>`<button class="row" data-a="${a}"><span class="tile" style="min-height:0;padding:0;background:none"><span class="ib" style="background:${bg}">${ic(i)}</span></span><span style="flex:1"><b style="font-weight:900">${n}</b><br><span class="small mute">${sub}</span></span>${ic('chev')}</button>`;
-    h=`<h2>Все режимы</h2><div class="card" style="overflow:hidden">
-      ${it('sheet" data-v="train',1,'#3E7A62','book','Тренировка','по блокам, с пояснениями')}
-      ${it('sheet" data-v="exam',2,'#3F6EA8','clock','Экзамен на время','итог и разбор в конце')}
-      ${it('sheet" data-v="rand',3,'#A86A22','shuf','Случайные вопросы','20, 50, 100 или 200')}
-      ${it('sheet" data-v="blitz',3,'#C9881F','zap','Блиц','секунды на ответ или общее время')}
-      ${it('go" data-v="surv',4,'#B24A3F','heart','Выживание','3 жизни, вопросы вперемешку')}
-      ${it('miss',4,'#B24A3F','redo','Работа над ошибками',S.miss.length?S.miss.length+' вопросов':'пока пусто')}
-      ${it('go" data-v="fav',3,'#D98A2B','star','Избранное',S.fav.length?S.fav.length+' вопросов':'отмечай звёздочкой')}
-    </div>`;
-  }else if(T==='submit'){
-    const left=sess.ids.length-Object.keys(sess.ans).length;
-    h=`<h2>Сдать экзамен?</h2><p class="mute" style="margin:0">${left?`Без ответа осталось ${left}. Они засчитаются как ошибки.`:'Все вопросы отвечены.'}</p><button class="btn" data-a="submit">Сдать</button><button class="btn w" data-a="close">Продолжить экзамен</button>`;
-  }else if(T==='reset'){
-    h=`<h2>Сбросить прогресс?</h2><p class="mute" style="margin:0">Удалятся статистика, ошибки, избранное и рекорды на этом устройстве.</p><button class="btn r" data-a="reset">Сбросить</button><button class="btn w" data-a="close">Отмена</button>`;
-  }else if(T==='quit'){
-    h=`<h2>Выйти из теста?</h2><p class="mute" style="margin:0">${sess.mode==='exam'||sess.mode==='blitz'?'Результат не сохранится.':'Можно будет продолжить с этого места.'}</p><button class="btn" data-a="close">Остаться</button><button class="btn w" data-a="leave">Выйти</button>`;
-  }else if(T==='empty'){
-    h=`<h2>${sheet.title}</h2><p class="mute" style="margin:0">${sheet.text}</p><button class="btn" data-a="close">Понятно</button>`;
-  }
-  return `<div class="sheetbg" data-a="bg"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`;
-}
+  const ql=learn.q.trim().toLowerCase();
+  const base=ql?Q:Q.filter(q=>blockIds(learn.b).includes(q.id));
+  const list=base.filter(q=>!ql||(q.q+' '+q.o[q.a]).toLowerCase().includes(ql));
+  return `<main class="scr"><h1 class="h2">Учить вопросы</h1>
+  <div class="chips">${[-1,...BLOCKS.map((_,i)=>i)].map(i=>`<button class="${learn.b===i&&!ql?'on':''}" data-a="lb" data-v="${i}">${i<0?'Все':bName(i)}</button>`).join('')}</div>
+  <label class="search">${ic('search')}<input id="ls" placeholder="Поиск по всем вопросам" aria-label="Поиск по вопросам" value="${esc(learn.q)}"></label>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px;font-weight:700">${list.length} ${pl(list.length,'вопрос','вопроса','вопросов')}</span>
+  <button data-a="hide" role="switch" aria-checked="${learn.hide}" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;min-height:36px">Скрыть ответы<span style="width:40px;height:24px;border-radius:12px;background:${learn.hide?'#4FC99D':'var(--sf3)'};position:relative;transition:background .2s"><i style="position:absolute;top:3px;left:${learn.hide?19:3}px;width:18px;height:18px;border-radius:9px;background:#fff;transition:left .2s"></i></span></button></div>
+  ${list.map(q=>qCard(q,true)).join('')||'<div class="empty">Ничего не нашлось</div>'}</main>`+nav()}
+function qCard(q,inLearn){const s=S.st[q.id],open=learn.open['l'+q.id];const lvl=s&&s.seen?s.lv:null;const hid=inLearn&&learn.hide&&!learn.open['s'+q.id];
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="min-width:28px;height:28px;padding:0 6px;border-radius:9px;background:var(--sf2);color:var(--mt);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">${q.num}</span><b style="font-size:15px;line-height:1.35">${esc(q.q)}</b></span><button class="star ${S.bm[q.id]?'on':''}" data-a="bm" data-v="${q.id}" aria-label="${S.bm[q.id]?'Убрать из закладок':'В закладки'}" aria-pressed="${!!S.bm[q.id]}">${ic('star')}</button></div>
+  ${hid?`<button data-a="open" data-v="s${q.id}" style="height:44px;border-radius:12px;border:1px dashed rgba(110,224,184,.4);color:var(--mt);font-size:14px;font-weight:800;text-align:center;width:100%">Показать ответ</button>`:`<div class="row" style="color:var(--mt);background:var(--tg);border-radius:12px;padding:9px 11px">${ic('check','width:16px;height:16px;stroke-width:3;margin-top:1px')}<span>${esc(q.o[q.a])}</span></div>`}
+  ${open&&!hid?`<div class="why">${whyH(q)}</div>`:''}
+  ${hid?'':`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;gap:6px;flex-wrap:wrap">${lvl!==null?`<span class="chip" style="background:${lvl>=4?'var(--tg)':lvl<=1?'var(--tr)':'var(--ta)'};color:${lvl>=4?'var(--mt)':lvl<=1?'var(--rt)':'var(--at)'}">${LV[lvl]}</span>`:''}</span><button data-a="open" data-v="l${q.id}" style="font-size:13px;font-weight:800;color:var(--mt);display:flex;align-items:center;gap:4px;min-height:36px;white-space:nowrap">${ic('bulb','width:16px;height:16px')}${open?'Скрыть':'Почему так?'}</button></div>`}</div>`}
+
+function vBm(){
+  const ids=Q.filter(q=>S.bm[q.id]).map(q=>q.id);
+  const groups={'Все':ids,'Слабые':ids.filter(id=>!S.st[id]||S.st[id].lv<=2),'Выученные':ids.filter(id=>S.st[id]&&S.st[id].lv>=4)};
+  const list=groups[bmFilter]||ids;
+  return `<main class="scr"><h1 class="h2">Закладки</h1>
+  <div class="chips">${Object.keys(groups).map(k=>`<button class="${bmFilter===k?'on':''}" data-a="bf" data-v="${k}">${k} · ${groups[k].length}</button>`).join('')}</div>
+  ${ids.length?`<button class="btn pri" data-a="start" data-v="bm">${ic('play','width:18px;height:18px')}Тренировать закладки · ${ids.length}</button>`:''}
+  ${list.map(id=>qCard(byId(id))).join('')||`<div class="empty">${ic('star','width:34px;height:34px;color:var(--mu4)')}<br>Пока пусто. Нажми на звёздочку у любого вопроса — во время теста, в разборе или во вкладке «Учить».</div>`}
+</main>`+nav()}
 
 function go(){
-  const app=$('#app');
-  const v={home:vHome,quiz:vQuiz,exam:vExam,res:vRes,learn:vLearn,stats:vStats}[view]||vHome;
-  app.innerHTML=v()+vSheet();
-  if(view==='learn'){const c=$('#lcnt');c&&(c.textContent=countLearn())}
-  clearInterval(tick);
-  if(view==='quiz'&&sess&&!sess.done&&sess.mode==='blitz'&&sess.kind==='per'){
-    const n=sess.ids[sess.i];
-    if(sess.ans[n]===undefined){
-      if(!sess.qEnd)sess.qEnd=Date.now()+sess.sec*1000;
-      tick=setInterval(()=>{const l=sess.qEnd-Date.now(),t=$('#qtm'),b=$('#qbar');if(t)t.textContent=Math.ceil(Math.max(0,l)/1000);if(b){b.style.width=Math.max(0,l/(sess.sec*1000))*100+'%';if(l<1000)b.style.background='#B24A3F'}if(l<=0){clearInterval(tick);timeout()}},100);
-    }
-  }else if((view==='exam'||view==='quiz')&&sess&&sess.end&&!sess.done){
-    tick=setInterval(()=>{const l=(sess.end-Date.now())/1000,t=$('#tm');if(t)t.textContent=fmt(l);const b=$('#tbar');if(b)b.style.width=Math.max(0,l/(sess.min*60))*100+'%';if(l<=0)finish()},500);
-  }
+  const app=document.getElementById('app');
+  const html=view==='home'?vHome()+vPicker()+vDate():view==='quiz'?vQuiz():view==='result'?vResult():view==='map'?vMap():view==='learn'?vLearn():vBm();
+  app.innerHTML=html+askSheet();
+  const ls=document.getElementById('ls');if(ls)ls.oninput=e=>{learn.q=e.target.value;const pos=e.target.selectionStart;go();const n=document.getElementById('ls');n.focus();n.setSelectionRange(pos,pos)};
 }
-function countLearn(){const ql=learn.q.trim().toLowerCase();let l=learn.b<0||ql?Q:Q.slice(learn.b*BS,(learn.b+1)*BS);if(ql)l=l.filter(q=>(q.q+' '+q.o.join(' ')+' '+q.n).toLowerCase().includes(ql));return l.length+' '+(l.length%10===1&&l.length%100!==11?'вопрос':[2,3,4].includes(l.length%10)&&![12,13,14].includes(l.length%100)?'вопроса':'вопросов')}
-
-function act(a,v,e){
-  switch(a){
-  case 'tab':view=v;sheet=null;go();window.scrollTo(0,0);break;
-  case 'sheet':sheet={t:v,k:v==='exam'?25:20,m:v==='blitz'?3:30,kind:'per',sec:5};go();break;
-  case 'bkind':sheet.kind=v;go();break;
-  case 'bsec':sheet.sec=+v;go();break;
-  case 'close':sheet=null;go();break;
-  case 'bg':if(e.target.classList.contains('sheetbg')){sheet=null;go()}break;
-  case 'sk':sheet.k=+v;go();break;
-  case 'sm':sheet.m=+v;go();break;
-  case 'cont':if(S.resume){sess=S.resume;sheet=null;view='quiz';go()}else start('train',bIds(0),{label:'Тренировка · '+bName(0)});break;
-  case 'go':
-    if(v.startsWith('blk')){const b=+v.slice(3);start('train',bIds(b),{label:'Тренировка · '+bName(b)})}
-    else if(v==='all')start('train',Q.map(q=>q.n),{label:'Тренировка · все'});
-    else if(v==='rand')start('rand',shuffle(Q.map(q=>q.n)).slice(0,sheet.k));
-    else if(v==='exam')start('exam',shuffle(Q.map(q=>q.n)).slice(0,sheet.k),{min:sheet.m});
-    else if(v==='blitz'){if(sheet.kind==='per')start('blitz',shuffle(Q.map(q=>q.n)).slice(0,sheet.k),{kind:'per',sec:sheet.sec,label:`Блиц · ${sheet.sec} сек`});else start('blitz',shuffle(Q.map(q=>q.n)),{kind:'total',min:sheet.m,label:`Блиц · ${sheet.m} мин`})}
-    else if(v==='surv')start('surv',shuffle(Q.map(q=>q.n)));
-    else if(v==='fav'){if(!S.fav.length){sheet={t:'empty',title:'Избранное пусто',text:'Во время тренировки или в разделе «Учить» нажми на звёздочку у сложного вопроса, и он появится здесь.'};go()}else start('fav',S.fav.slice().sort((x,y)=>x-y))}
-    break;
-  case 'miss':if(!S.miss.length){sheet={t:'empty',title:'Ошибок пока нет',text:'Вопросы, на которые ответишь неправильно, будут собираться здесь. Ответишь верно — вопрос уйдёт из списка.'};go()}else start('miss',S.miss.slice().sort((x,y)=>x-y));break;
-  case 'pick':choose(+v);break;
-  case 'next':next();break;
-  case 'fav':{const n=sess.ids[sess.i],i=S.fav.indexOf(n);i<0?S.fav.push(n):S.fav.splice(i,1);save();go();break}
-  case 'lfav':{const n=+v,i=S.fav.indexOf(n);i<0?S.fav.push(n):S.fav.splice(i,1);save();$('#ll').innerHTML=learnList();break}
-  case 'quit':if(sess.done){view='home';go()}else{sheet={t:'quit'};go()}break;
-  case 'leave':if(sess.mode==='exam'||sess.mode==='blitz'){sess=null}clearInterval(tick);sheet=null;view='home';go();break;
-  case 'ex':sess.i=Math.max(0,Math.min(sess.ids.length-1,sess.i+ +v));go();break;
-  case 'jump':sess.i=+v;go();break;
-  case 'submit':finish();break;
-  case 'home':view='home';sheet=null;go();window.scrollTo(0,0);break;
-  case 'retry':start('retry',sess.wrong.slice().sort((x,y)=>x-y));break;
-  case 'again':{const s=sess;start(s.mode,s.mode==='rand'||s.mode==='exam'||s.mode==='blitz'||s.mode==='surv'?shuffle(s.ids):s.ids,{label:s.label,min:s.min,kind:s.kind,sec:s.sec});break}
-  case 'lb':learn.b=+v;go();break;
-  case 'lhide':learn.hide=!learn.hide;learn.open={};go();break;
-  case 'lwhy':learn.why[v]=!learn.why[v];$('#ll').innerHTML=learnList();break;
-  case 'lopen':if(learn.hide){learn.open[v]=!learn.open[v];$('#ll').innerHTML=learnList()}break;
-  case 'tb':start('train',bIds(+v),{label:'Тренировка · '+bName(+v)});break;
-  case 'shuf':S.shuf=!S.shuf;save();go();break;
-  case 'reset':S={st:{},miss:[],fav:[],rec:{surv:0},shuf:S.shuf,resume:null};save();sheet=null;go();break;
-  }
-}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;if(t.dataset.a==='bg'&&e.target!==t)return;act(t.dataset.a,t.dataset.v,e)});
-document.addEventListener('input',e=>{if(e.target.id==='ls'){learn.q=e.target.value;$('#ll').innerHTML=learnList();$('#lcnt').textContent=countLearn()}});
-document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT')return;
-  if(sheet&&e.key==='Escape'){sheet=null;go();return}
-  if(view==='quiz'||view==='exam'){
-    const k=parseInt(e.key,10);
-    if(k>=1&&k<=9&&!sheet){const n=sess.ids[sess.i],oi=sess.order[n][k-1];if(oi!==undefined)choose(oi)}
-    else if(e.key==='Enter'&&view==='quiz'&&sess.ans[sess.ids[sess.i]]!==undefined&&sess.mode!=='blitz'&&!sheet&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();next()}
-    else if(view==='exam'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){act('ex',e.key==='ArrowRight'?1:-1)}
-  }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+  if(a==='askyes'){const f=ask.fn;ask=null;f();return}
+  if(a==='askno'){ask=null;go();return}
+  if(a==='install'){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;go()})}return}
+  if(a==='insthide'){S.instHide=1;save();go();return}
+  if(a==='theme'){S.theme=document.documentElement.dataset.theme==='light'?'dark':'light';save();applyTheme();go();return}
+  if(a==='thm'){S.theme=v;save();applyTheme();go();return}
+  if(a==='nav'){clearInterval(tick);view=v;sess=v==='result'?sess:sess;go();window.scrollTo(0,0)}
+  else if(a==='start'&&['train','exam','random','blitz','survival','king'].includes(v)&&!b.classList.contains('cta')){picker={mode:v,b:-1,n:v==='exam'?50:10,m:v==='blitz'?3:60,kind:'per',sec:5,lives:3,bot:Math.min(S.king.lvl,BOTS.length-1)};go()}
+  else if(a==='pclose'){picker=null;go()}
+  else if(a==='pb'){picker.b=+v;go()}
+  else if(a==='pn'){picker.n=+v;go()}
+  else if(a==='pm'){picker.m=+v;go()}
+  else if(a==='pk'){picker.kind=v;go()}
+  else if(a==='psec'){picker.sec=+v;go()}
+  else if(a==='pl'){picker.lives=+v;go()}
+  else if(a==='kgo'){if(v[0]==='t'){const tw=v.slice(1);startSession('king',Q.map(q=>q.id),'Царь горы · '+(tw==='snap'?'Ты от '+fmtDate(S.snap.at):'Двойник'),7,0,{twin:tw});return}const i=+v;startSession('king',Q.map(q=>q.id),'Царь горы · '+BOTS[i].n,7,0,{bot:i})}
+  else if(a==='pbot'){if(v==='now'){if(twinReady()<100){toast('Двойник ещё учится — продолжай отвечать в любых режимах');return}picker.bot=v;go();return}if(+v>S.king.lvl){toast('Сначала победи предыдущего');return}picker.bot=+v;go()}
+  else if(a==='pgo'){const p=picker;picker=null;const ids=blockIds(p.b);const lab=MODES[p.mode].t+(p.b<0?'':' · '+bName(p.b));if(p.mode==='blitz'){const tot=p.kind==='total';startSession('blitz',ids,'Блиц · '+(tot?p.m+' мин':p.sec+' сек'),tot?0:p.n,tot?p.m:0,{sec:p.sec,rk:tot?'bt'+p.m:'bq'+p.sec});return}
+    if(p.mode==='king'){if(typeof p.bot==='string'){startSession('king',Q.map(q=>q.id),'Царь горы · '+(p.bot==='snap'?'Ты от '+fmtDate(S.snap.at):'Двойник'),7,0,{twin:p.bot});return}startSession('king',ids,'Царь горы · '+BOTS[p.bot].n,7,0,{bot:p.bot});return}
+    if(p.mode==='survival'){startSession('survival',ids,'Выживание · '+p.lives+' '+pl(p.lives,'жизнь','жизни','жизней'),0,0,{lives:p.lives});return}
+    startSession(p.mode,ids,lab,p.mode==='survival'?0:p.n,p.mode==='exam'?p.m:0)}
+  else if(a==='lb'){learn.b=+v;learn.q='';go()}
+  else if(a==='hide'){learn.hide=!learn.hide;Object.keys(learn.open).forEach(k=>{if(k[0]==='s')delete learn.open[k]});go()}
+  else if(a==='start'){const all=Q.map(q=>q.id);let ids=all,label=null;
+    if(v==='errors'){ids=all.filter(isErr);if(!ids.length){toast('Ошибок пока нет — отлично!');return}}
+    if(v==='bm'){ids=all.filter(id=>S.bm[id]);label='Закладки';startSession('train',ids,label);return}
+    startSession(v,ids,label)}
+  else if(a==='rec'){const k=b.dataset.k;
+    if(k==='train')startSession('train',Q.map(q=>q.id));
+    else if(k==='topic')startSession('train',Q.filter(q=>q.t===v).map(q=>q.id),v);
+    else if(k==='one')startSession('train',[+v],'Сложный вопрос')}
+  else if(a==='weak'){const t=TOPICS.map(topicInfo).filter(i=>i.seen&&level(i)<=2);if(!t.length){toast('Слабых тем пока нет');return}startSession('train',t.flatMap(i=>i.ids),'Слабые темы')}
+  else if(a==='ans'){answer(+v)}
+  else if(a==='next'){next();window.scrollTo(0,0)}
+  else if(a==='why'){sess.showWhy=true;go()}
+  else if(a==='quit'&&RESUMABLE.includes(sess.mode)&&Object.keys(sess.ans).length&&sess.i<sess.list.length){quitSheet=true;go()}
+  else if(a==='qstay'){quitSheet=false;go()}
+  else if(a==='qlater'){quitSheet=false;clearInterval(tick);S.resume=JSON.parse(JSON.stringify(sess));save();sess=null;view='home';go();toast('Сохранено — продолжишь с главной')}
+  else if(a==='qend'){quitSheet=false;finish()}
+  else if(a==='resume'){sess=S.resume;sess.qStart=Date.now();sess.showWhy=false;if(sess.ans[cur()]!==undefined&&sess.i<sess.list.length-1){sess.i++}else if(sess.ans[cur()]!==undefined){finish();return}view='quiz';startTick();go();window.scrollTo(0,0)}
+  else if(a==='drop'){delete S.resume;save();go()}
+  else if(a==='date'){dateSheet=true;go()}
+  else if(a==='dclose'){dateSheet=false;go()}
+  else if(a==='dapprox'){const [m,d]=v.split('-').map(Number);let y=new Date().getFullYear();if(new Date(y,m-1,d)<new Date())y++;S.exam={d:new Date(y,m-1,d).getTime(),approx:1};save();dateSheet=false;go();toast('Дата примерная — поменяешь, когда узнаешь точную')}
+  else if(a==='dsave'){const v2=document.getElementById('dt').value;if(!v2){toast('Выбери дату или вариант выше');return}const [y,m,d]=v2.split('-').map(Number);const t=new Date(y,m-1,d).getTime();if(t<today()){toast('Дата уже прошла');return}S.exam={d:t,approx:0};save();dateSheet=false;go()}
+  else if(a==='dclear'){delete S.exam;save();dateSheet=false;go()}
+  else if(a==='grid'){gridSheet=true;go()}
+  else if(a==='gclose'){gridSheet=false;go()}
+  else if(a==='jump'){sess.i=+v;gridSheet=false;go();window.scrollTo(0,0)}
+  else if(a==='prev'){if(sess.i>0){sess.i--;go();window.scrollTo(0,0)}}
+  else if(a==='fwd'){if(sess.i<sess.list.length-1){sess.i++;go();window.scrollTo(0,0)}}
+  else if(a==='flag'){sess.flag[cur()]=!sess.flag[cur()];go()}
+  else if(a==='submit'){const un=sess.list.filter(x=>sess.ans[x]===undefined).length,fl=sess.list.filter(x=>sess.flag[x]).length;gridSheet=false;confirmSheet('Сдать экзамен?',[un?`Без ответа: ${un} — засчитаются как ошибки.`:'',fl?`С отметкой «сомневаюсь»: ${fl}.`:''].filter(Boolean).join('\n')||'Все вопросы отвечены.','Сдать',()=>finish(),false,'Вернуться')}
+  else if(a==='quit'&&sess.mode==='exam'){confirmSheet('Завершить экзамен досрочно?','Ответы будут проверены, вопросы без ответа засчитаются как ошибки.','Завершить',()=>finish(),true,'Продолжить экзамен')}
+  else if(a==='quit'){if(sess.mode==='king'&&!b.dataset.ok){if(Object.keys(sess.ans).length){confirmSheet('Выйти из матча?','Это засчитается как поражение.','Выйти',()=>{sess.forfeit=1;finish()},true,'Играть дальше');return}clearInterval(tick);view='home';go();return}if(Object.keys(sess.ans).length){finish()}else{clearInterval(tick);view='home';go()}}
+  else if(a==='redo'){const w=sess.list.filter(id=>sess.ans[id]!==undefined&&sess.ans[id]!==byId(id).a);sess=null;startSession('train',w,'Повтор ошибок')}
+  else if(a==='bm'){const id=+v;if(S.bm[id])delete S.bm[id];else S.bm[id]=1;save();toast(S.bm[id]?'Добавлено в закладки':'Убрано из закладок');go()}
+  else if(a==='open'){learn.open[v]=!learn.open[v];go()}
+  else if(a==='bf'){bmFilter=v;go()}
+  else if(a==='reset'){confirmSheet('Сбросить весь прогресс?','Удалятся ответы, закладки, рекорды, короны и дата экзамена.','Сбросить',()=>{S={st:{},bm:{},days:[],sessions:0,rec:{},king:{lvl:0,crowns:0},theme:S.theme,instHide:S.instHide};save();go();toast('Прогресс сброшен')},true)}
 });
-
-function boot(d){
-  S=loadS();
-  fetch('questions.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{
-    Q=data;BS=Q.length>200?100:25;
-    if(d&&d.view){view=d.view;sess=d.sess||null;learn=Object.assign(learn,d.learn||{});learn.why=learn.why||{};learn.open=learn.open||{};if((view==='quiz'||view==='exam'||view==='res')&&!sess)view='home'}
-    go();
-  }).catch(()=>{$('#app').innerHTML='<p class="loading">Не удалось загрузить вопросы. Обнови страницу.</p>'});
-}
-boot({});
-}
+go();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

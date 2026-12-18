@@ -1,0 +1,32 @@
+{
+ "name": "Лечебное дело · НЦНЭ",
+ "short_name": "Лечебное дело",
+ "description": "Тренажёр тестов НЦНЭ по лечебному делу",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#07090A",
+ "theme_color": "#07090A",
+ "lang": "ru",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
