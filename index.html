@@ -219,7 +219,7 @@ function startTick(){clearInterval(tick);tick=setInterval(()=>{if(view!=='quiz'|
 },250)}
 const cur=()=>sess.list[sess.i];
 function timeLeft(){const M=MODES[sess.mode]||{};let ms=sess.end?sess.end-Date.now():sess.per?sess.qEnd-Date.now():0;ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return sess.end?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s} с`}
-function grade(id,ok,dt){const s=st(id);s.h=(s.h||[]).concat(ok?1:0).slice(-8);if(dt&&dt>300&&dt<60000){s.t=s.t?Math.round(s.t*.6+dt*.4):dt;S.avgT=S.avgT?Math.round(S.avgT*.9+dt*.1):dt}{const dk=today();S.hist=S.hist||{};const H=S.hist[dk]||(S.hist[dk]={ok:0,n:0});H.n++;if(ok)H.ok++}if(!s.seen){const t=today();if(!S.nt||S.nt.d!==t)S.nt={d:t,n:0};S.nt.n++}s.seen++;s.last=Date.now();if(ok){s.ok++;s.lv=Math.min(5,s.lv+1)}else{s.bad++;s.lv=1}s.due=ok?today()+IV[s.lv]*DAY:Date.now();markDay()}
+function grade(id,ok,dt){const s=st(id);s.h=(s.h||[]).concat(ok?1:0).slice(-8);if(dt&&dt>300&&dt<60000){s.t=s.t?Math.round(s.t*.6+dt*.4):dt;S.avgT=S.avgT?Math.round(S.avgT*.9+dt*.1):dt}{const dk=today();S.hist=S.hist||{};const H=S.hist[dk]||(S.hist[dk]={ok:0,n:0});H.n++;if(ok)H.ok++}if(!s.seen){const t=today();if(!S.nt||S.nt.d!==t)S.nt={d:t,n:0};S.nt.n++}s.seen++;s.last=Date.now();const early=s.due&&s.due>Date.now();if(ok){s.ok++;if(!early){s.lv=Math.min(5,s.lv+1);s.due=today()+IV[s.lv]*DAY}}else{s.bad++;s.lv=1;s.due=Date.now()}markDay()}
 function answer(k){
   const id=cur(),q=byId(id);const M=MODES[sess.mode]||MODES.train;
   if(sess.mode==='exam'){sess.ans[id]=k;go();if(sess.i<sess.list.length-1)setTimeout(()=>{if(view==='quiz'&&sess&&cur()===id){sess.i++;go()}},320);return}
@@ -254,7 +254,7 @@ function vHome(){
   const due=all.filter(isDue).length,err=all.filter(isErr).length,nw=all.filter(isNew).length;
   const infos=TOPICS.map(topicInfo);
   const weak=infos.filter(i=>i.n>=2&&i.a<70).sort((x,y)=>(x.a-y.a)||(x.m-y.m))[0];
-  const worstQ=all.filter(id=>S.st[id]&&S.st[id].bad>=2).sort((x,y)=>S.st[y].bad-S.st[x].bad)[0];
+  const worstQ=all.filter(id=>{const t=S.st[id];return t&&t.bad>=2&&t.h&&t.h[t.h.length-1]===0}).sort((x,y)=>S.st[y].bad-S.st[x].bad)[0];
   const strong=infos.filter(i=>i.m>=60&&i.m<100).sort((x,y)=>y.m-x.m)[0];
   const sk=streak();
   let recs='';
