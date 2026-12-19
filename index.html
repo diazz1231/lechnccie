@@ -81,7 +81,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .chips button.on{background:var(--mt);color:#06281C;border-color:var(--mt)}
 .star{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--mu2);flex-shrink:0;margin:-10px -10px -10px 0}
 .star.on{color:#F0A040}.star.on svg{fill:#F0A040}
-.rng{width:100%;height:32px;accent-color:#5ED6A6;margin:0}.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--ln2);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:700;z-index:9}
+.rgi{width:84px;height:44px;border-radius:12px;border:1px solid var(--ln2);background:var(--sf2);color:var(--tx);font:inherit;font-size:17px;font-weight:800;text-align:center}.rng{width:100%;height:32px;accent-color:#5ED6A6;margin:0}.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--ln2);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:700;z-index:9}
 .tbar{flex:1;height:10px;border-radius:5px;background:var(--sf2);overflow:hidden}.tbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#4FC99D,#7FE9C3);box-shadow:0 0 10px rgba(110,224,184,.5);animation:shrink linear forwards}.tbar.low i{background:linear-gradient(90deg,#D2495B,var(--rt));box-shadow:0 0 10px rgba(210,73,91,.6)}@keyframes shrink{from{width:var(--w)}to{width:0}}
 .timer{font-size:15px;font-weight:800;padding:6px 12px;border-radius:12px;background:var(--ta);color:#F0A040;white-space:nowrap}
 .hearts{display:flex;gap:4px;color:#D2495B}.hearts svg{fill:#D2495B}.hearts svg.off{fill:none;opacity:.35}
@@ -99,9 +99,9 @@ const IMG_L="img/hero-light.webp";
 const TOPICS=[...new Set(Q.map(q=>q.t))];
 Q.forEach((q,i)=>q.num=i+1);
 const BS=100;
-const BLOCKS=[];for(let i=0;i<Q.length;i+=BS)BLOCKS.push([i+1,Math.min(i+BS,Q.length)]);
-const blockIds=b=>b<0?Q.map(q=>q.id):Q.filter(q=>q.num>=BLOCKS[b][0]&&q.num<=BLOCKS[b][1]).map(q=>q.id);
-const bName=b=>b<0?'Все вопросы':`${BLOCKS[b][0]}–${BLOCKS[b][1]}`;
+const BLOCKS=[];let RG=[1,100];for(let i=0;i<Q.length;i+=BS)BLOCKS.push([i+1,Math.min(i+BS,Q.length)]);
+const blockIds=b=>b===-3?Q.filter(q=>q.num>=RG[0]&&q.num<=RG[1]).map(q=>q.id):b<0?Q.map(q=>q.id):Q.filter(q=>q.num>=BLOCKS[b][0]&&q.num<=BLOCKS[b][1]).map(q=>q.id);
+const bName=b=>b===-2?'Случайные':b===-3?`${RG[0]}–${RG[1]}`:b<0?'Все вопросы':`${BLOCKS[b][0]}–${BLOCKS[b][1]}`;
 const IV=[0,1,3,7,14,30];
 const LV=['Новый','Слабо','Учу','Знаю','Уверенно','Выучен'];
 const KEY='lechdelo-v2';
@@ -195,7 +195,7 @@ function startSession(mode,ids,label,cnt,mins,opt){opt=opt||{};
   const M=Object.assign({},MODES[mode]||MODES.train);if(cnt!==undefined)M.n=cnt||ids.length;
   let list;
   if(mode==='exam')list=shuffle(ids);
-  else if(mode==='random')list=shuffle(ids).slice(0,M.n);
+  else if(mode==='random'||opt.rand)list=shuffle(ids).slice(0,M.n);
   else list=smartPick(ids,Math.min(M.n,ids.length));
   if(mode==='random'||mode==='survival'||mode==='blitz')list=shuffle(list);
   if(mode==='king')list=shuffle(ids).slice(0,7);
@@ -317,7 +317,7 @@ function vPicker(){if(!picker)return'';const M=MODES[picker.mode];const ids=bloc
   <div style="display:flex;align-items:center;gap:10px"><span style="width:38px;height:38px;border-radius:12px;background:${M.c[2]};color:#fff;display:flex;align-items:center;justify-content:center">${ic(M.ic)}</span><span style="flex:1"><b style="font-size:19px;font-weight:800;display:block">${M.t}</b><span class="muted" style="font-size:13px;font-weight:600">${M.s}</span></span><button class="sq" data-a="pclose" aria-label="Закрыть">${ic('x')}</button></div>
   ${blitzUI}${survUI}${kingUI}
   ${picker.mode==='king'?'':`<div style="font-size:14px;font-weight:800;color:var(--mu)">Какие вопросы</div>
-  <div class="chips" style="flex-wrap:wrap">${[-1,...BLOCKS.map((_,i)=>i)].map(i=>`<button class="${picker.b===i?'on':''}" data-a="pb" data-v="${i}">${i<0?'Все':bName(i)}</button>`).join('')}</div>`}
+  <div class="chips" style="flex-wrap:wrap">${[-1,-2,-3,...BLOCKS.map((_,i)=>i)].map(i=>`<button class="${picker.b===i?'on':''}" data-a="pb" data-v="${i}">${i===-1?'Все':i===-2?'Случайные':i===-3?'Свой диапазон':bName(i)}</button>`).join('')}</div>${picker.b===-3?`<div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--mu)">с <input class="rgi" id="rgf" type="number" inputmode="numeric" min="1" max="${Q.length}" value="${RG[0]}" aria-label="С вопроса"> по <input class="rgi" id="rgt" type="number" inputmode="numeric" min="1" max="${Q.length}" value="${RG[1]}" aria-label="По вопрос"><span class="muted" style="font-size:13px">из ${Q.length}</span></div>`:''}${picker.b===-2?`<div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Вопросы вперемешку из всех ${Q.length}, без подборки.</div>`:''}`}
   ${counts.length?(()=>{const mx=ids.length,mn=Math.min(10,mx);if(mx<=10){picker.n=mx;return `<div style="font-size:14px;font-weight:800;color:var(--mu)">Вопросов: ${mx}</div>`}PF.n=SF.n(mx);return sld('n','Сколько вопросов',mn,mx,picker.n,PF.n,(picker.mode==='exam'?[25,50,100,200]:[10,50,100,200]).filter(n=>n<mx).concat([mx]))})():''}
   ${picker.mode==='exam'?`${(PF.m=SF.m(),sld('m','Время на весь экзамен',5,300,picker.m,PF.m,[15,30,60,90]))}<div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Как на настоящем экзамене: ответы и пояснения покажутся только в конце.</div>`:''}
   ${picker.mode==='train'?'<div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Подборка под тебя — система сама решает, какие вопросы дать.</div>':''}
@@ -439,7 +439,7 @@ function go(){
   app.innerHTML=html+askSheet();
   const ls=document.getElementById('ls');if(ls)ls.oninput=e=>{learn.q=e.target.value;const pos=e.target.selectionStart;go();const n=document.getElementById('ls');n.focus();n.setSelectionRange(pos,pos)};
 }
-document.addEventListener('change',e=>{if(e.target.classList.contains('rng')&&picker){picker[e.target.dataset.k]=+e.target.value;go()}});
+document.addEventListener('change',e=>{if((e.target.id==='rgf'||e.target.id==='rgt')&&picker){const N=Q.length;let f=+document.getElementById('rgf').value||1,t=+document.getElementById('rgt').value||N;f=Math.max(1,Math.min(N,Math.round(f)));t=Math.max(1,Math.min(N,Math.round(t)));if(f>t)[f,t]=[t,f];RG=[f,t];S.rg=RG;save();go();return}if(e.target.classList.contains('rng')&&picker){picker[e.target.dataset.k]=+e.target.value;go()}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('rng')||!picker)return;const k=t.dataset.k;picker[k]=+t.value;const l=document.getElementById('v_'+k);if(l&&PF[k])l.textContent=PF[k](picker[k]);document.querySelectorAll('[data-a=pq][data-k='+k+']').forEach(b=>b.classList.toggle('on',+b.dataset.v===picker[k]))});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
@@ -450,7 +450,7 @@ document.addEventListener('click',e=>{
   if(a==='theme'){S.theme=document.documentElement.dataset.theme==='light'?'dark':'light';save();applyTheme();go();return}
   if(a==='thm'){S.theme=v;save();applyTheme();go();return}
   if(a==='nav'){clearInterval(tick);view=v;sess=v==='result'?sess:sess;go();window.scrollTo(0,0)}
-  else if(a==='start'&&['train','exam','random','blitz','survival','king'].includes(v)&&!b.classList.contains('cta')){picker={mode:v,b:-1,n:v==='exam'?50:10,m:v==='blitz'?3:60,kind:'per',sec:5,lives:3,bot:Math.min(S.king.lvl,BOTS.length-1)};go()}
+  else if(a==='start'&&['train','exam','random','blitz','survival','king'].includes(v)&&!b.classList.contains('cta')){picker={mode:v,b:-1,n:v==='exam'?50:10,m:v==='blitz'?3:60,kind:'per',sec:5,lives:3,bot:Math.min(S.king.lvl,BOTS.length-1)};if(S.rg)RG=S.rg;go()}
   else if(a==='pclose'){picker=null;go()}
   else if(a==='pb'){picker.b=+v;go()}
   else if(a==='pn'){picker.n=+v;go()}
@@ -461,10 +461,10 @@ document.addEventListener('click',e=>{
   else if(a==='pl'){picker.lives=+v;go()}
   else if(a==='kgo'){if(v[0]==='t'){const tw=v.slice(1);startSession('king',Q.map(q=>q.id),'Царь горы · '+(tw==='snap'?'Ты от '+fmtDate(S.snap.at):'Двойник'),7,0,{twin:tw});return}const i=+v;startSession('king',Q.map(q=>q.id),'Царь горы · '+BOTS[i].n,7,0,{bot:i})}
   else if(a==='pbot'){if(v==='now'){if(twinReady()<100){toast('Двойник ещё учится — продолжай отвечать в любых режимах');return}picker.bot=v;go();return}if(+v>S.king.lvl){toast('Сначала победи предыдущего');return}picker.bot=+v;go()}
-  else if(a==='pgo'){const p=picker;picker=null;const ids=blockIds(p.b);const lab=MODES[p.mode].t+(p.b<0?'':' · '+bName(p.b));if(p.mode==='blitz'){const tot=p.kind==='total';startSession('blitz',ids,'Блиц · '+(tot?p.m+' мин':p.sec+' сек'),tot?0:p.n,tot?p.m:0,{sec:p.sec,rk:tot?'bt'+p.m:'bq'+p.sec});return}
+  else if(a==='pgo'){const p=picker;picker=null;const ids=blockIds(p.b);const lab=MODES[p.mode].t+(p.b===-1?'':' · '+bName(p.b));const rnd=p.b===-2;if(p.mode==='blitz'){const tot=p.kind==='total';startSession('blitz',ids,'Блиц · '+(tot?p.m+' мин':p.sec+' сек'),tot?0:p.n,tot?p.m:0,{sec:p.sec,rk:tot?'bt'+p.m:'bq'+p.sec,rand:rnd});return}
     if(p.mode==='king'){if(typeof p.bot==='string'){startSession('king',Q.map(q=>q.id),'Царь горы · '+(p.bot==='snap'?'Ты от '+fmtDate(S.snap.at):'Двойник'),7,0,{twin:p.bot});return}startSession('king',ids,'Царь горы · '+BOTS[p.bot].n,7,0,{bot:p.bot});return}
     if(p.mode==='survival'){startSession('survival',ids,'Выживание · '+p.lives+' '+pl(p.lives,'жизнь','жизни','жизней'),0,0,{lives:p.lives});return}
-    startSession(p.mode,ids,lab,p.mode==='survival'?0:p.n,p.mode==='exam'?p.m:0)}
+    startSession(p.mode,ids,lab,p.mode==='survival'?0:p.n,p.mode==='exam'?p.m:0,{rand:rnd})}
   else if(a==='lb'){learn.b=+v;learn.q='';go()}
   else if(a==='hide'){learn.hide=!learn.hide;Object.keys(learn.open).forEach(k=>{if(k[0]==='s')delete learn.open[k]});go()}
   else if(a==='start'){const all=Q.map(q=>q.id);let ids=all,label=null;

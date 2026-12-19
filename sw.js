@@ -1,5 +1,5 @@
 // Офлайн-режим: страница и вопросы — сначала из сети (чтобы обновления приходили сразу), без сети — из кэша.
-const CACHE='lechdelo-v2-7';
+const CACHE='lechdelo-v2-8';
 const CORE=['./','index.html','questions.js','manifest.webmanifest','img/hero-dark.webp','img/hero-light.webp','img/icon-192.png','img/icon-512.png','img/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
