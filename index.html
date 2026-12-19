@@ -81,7 +81,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .chips button.on{background:var(--mt);color:#06281C;border-color:var(--mt)}
 .star{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--mu2);flex-shrink:0;margin:-10px -10px -10px 0}
 .star.on{color:#F0A040}.star.on svg{fill:#F0A040}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--ln2);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:700;z-index:9}
+.rng{width:100%;height:32px;accent-color:#5ED6A6;margin:0}.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--ln2);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:700;z-index:9}
 .tbar{flex:1;height:10px;border-radius:5px;background:var(--sf2);overflow:hidden}.tbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#4FC99D,#7FE9C3);box-shadow:0 0 10px rgba(110,224,184,.5);animation:shrink linear forwards}.tbar.low i{background:linear-gradient(90deg,#D2495B,var(--rt));box-shadow:0 0 10px rgba(210,73,91,.6)}@keyframes shrink{from{width:var(--w)}to{width:0}}
 .timer{font-size:15px;font-weight:800;padding:6px 12px;border-radius:12px;background:var(--ta);color:#F0A040;white-space:nowrap}
 .hearts{display:flex;gap:4px;color:#D2495B}.hearts svg{fill:#D2495B}.hearts svg.off{fill:none;opacity:.35}
@@ -195,6 +195,7 @@ function startSession(mode,ids,label,cnt,mins,opt){opt=opt||{};
   const M=Object.assign({},MODES[mode]||MODES.train);if(cnt!==undefined)M.n=cnt||ids.length;
   let list;
   if(mode==='exam')list=shuffle(ids);
+  else if(mode==='random')list=shuffle(ids).slice(0,M.n);
   else list=smartPick(ids,Math.min(M.n,ids.length));
   if(mode==='random'||mode==='survival'||mode==='blitz')list=shuffle(list);
   if(mode==='king')list=shuffle(ids).slice(0,7);
@@ -315,7 +316,7 @@ function vPicker(){if(!picker)return'';const M=MODES[picker.mode];const ids=bloc
   ${blitzUI}${survUI}${kingUI}
   ${picker.mode==='king'?'':`<div style="font-size:14px;font-weight:800;color:var(--mu)">Какие вопросы</div>
   <div class="chips" style="flex-wrap:wrap">${[-1,...BLOCKS.map((_,i)=>i)].map(i=>`<button class="${picker.b===i?'on':''}" data-a="pb" data-v="${i}">${i<0?'Все':bName(i)}</button>`).join('')}</div>`}
-  ${counts.length?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Сколько</div><div class="chips">${counts.map(n=>`<button class="${picker.n===n?'on':''}" data-a="pn" data-v="${n}">${n?n:'Все '+ids.length}</button>`).join('')}</div>`:''}
+  ${counts.length?(picker.mode==='exam'?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Сколько</div><div class="chips">${counts.map(n=>`<button class="${picker.n===n?'on':''}" data-a="pn" data-v="${n}">${n}</button>`).join('')}</div>`:(()=>{const mx=ids.length,mn=Math.min(10,mx);picker.n=Math.max(mn,Math.min(picker.n,mx));return mx<=10?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Вопросов: ${mx}</div>`:`<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;font-weight:800;color:var(--mu)">Сколько вопросов</span><b id="pnv" style="font-size:20px;color:var(--mt)">${picker.n>=mx?'Все '+mx:picker.n}</b></div><input id="pnr" class="rng" type="range" min="${mn}" max="${mx}" step="1" value="${picker.n}" aria-label="Сколько вопросов"><div class="chips">${[10,50,100,200].filter(n=>n<mx).concat([mx]).map(n=>`<button class="${picker.n===n?'on':''}" data-a="pn" data-v="${n}">${n>=mx?'Все '+mx:n}</button>`).join('')}</div>`})()):''}
   ${picker.mode==='exam'?`<div style="font-size:14px;font-weight:800;color:var(--mu)">Время на весь экзамен</div><div class="chips">${[15,30,60,90].map(m=>`<button class="${picker.m===m?'on':''}" data-a="pm" data-v="${m}">${m} мин</button>`).join('')}</div><div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Как на настоящем экзамене: ответы и пояснения покажутся только в конце.</div>`:''}
   ${picker.mode==='train'?'<div class="muted" style="font-size:13px;font-weight:600;line-height:1.45">Подборка под тебя — система сама решает, какие вопросы дать.</div>':''}
   ${recUI}
@@ -436,6 +437,7 @@ function go(){
   app.innerHTML=html+askSheet();
   const ls=document.getElementById('ls');if(ls)ls.oninput=e=>{learn.q=e.target.value;const pos=e.target.selectionStart;go();const n=document.getElementById('ls');n.focus();n.setSelectionRange(pos,pos)};
 }
+document.addEventListener('input',e=>{if(e.target.id!=='pnr'||!picker)return;picker.n=+e.target.value;const mx=+e.target.max,l=document.getElementById('pnv');if(l)l.textContent=picker.n>=mx?'Все '+mx:picker.n;document.querySelectorAll('[data-a=pn]').forEach(b=>b.classList.toggle('on',+b.dataset.v===picker.n))});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
   if(a==='askyes'){const f=ask.fn;ask=null;f();return}
