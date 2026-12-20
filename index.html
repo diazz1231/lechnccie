@@ -87,6 +87,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .hearts{display:flex;gap:4px;color:#D2495B}.hearts svg{fill:#D2495B}.hearts svg.off{fill:none;opacity:.35}
 .empty{text-align:center;padding:30px 10px;color:var(--mu);font-weight:600;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{min-height:330px!important;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:22px!important}
+.hero-bg{position:absolute;inset:0;background:url(img/hero-hip.webp) 70% 20%/cover no-repeat;pointer-events:none}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,10,.85) 0%,rgba(7,9,10,.45) 40%,rgba(7,9,10,0) 70%),linear-gradient(0deg,#07090A 0%,rgba(7,9,10,.75) 22%,rgba(7,9,10,0) 55%),linear-gradient(180deg,rgba(7,9,10,.55) 0%,rgba(7,9,10,0) 22%)}
+html[data-theme=light] .hero-bg{background-image:url(img/hero-hip-light.webp);background-position:70% 20%}
+html[data-theme=light] .hero-bg::after{background:linear-gradient(90deg,rgba(240,244,243,.92) 0%,rgba(240,244,243,.55) 40%,rgba(240,244,243,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(240,244,243,.8) 20%,rgba(240,244,243,0) 50%)}
+.hero>*:not(.hero-bg){position:relative}
+.hero .theme-btn{position:absolute!important}
 </style>
 </head>
 <body>
@@ -94,8 +101,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <script src="questions.js"></script>
 <script>
 const Q=window.Q_DATA||[];
-const IMG="img/hero-dark.webp";
-const IMG_L="img/hero-light.webp";
+const IMG="img/hero-hip.webp";
+const IMG_L="img/hero-hip-light.webp";
 const TOPICS=[...new Set(Q.map(q=>q.t))];
 Q.forEach((q,i)=>q.num=i+1);
 const BS=100;
@@ -107,7 +114,7 @@ const LV=['Новый','Слабо','Учу','Знаю','Уверенно','Вы
 const KEY='lechdelo-v2';
 let S=load();
 const mq=matchMedia('(prefers-color-scheme: light)');
-function applyTheme(){const t=S.theme||'dark';const L=t==='light'||(t==='auto'&&mq.matches);document.documentElement.dataset.theme=L?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=L?'#F0F4F3':'#07090A'}
+function applyTheme(){const t=S.theme||'auto';const L=t==='light'||(t==='auto'&&mq.matches);document.documentElement.dataset.theme=L?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=L?'#F0F4F3':'#07090A'}
 try{mq.addEventListener('change',()=>{if(S.theme==='auto')applyTheme()})}catch(e){}
 applyTheme();
 S.rec=S.rec||{};S.king=S.king||{lvl:0,crowns:0};
@@ -266,8 +273,7 @@ function vHome(){
   const todo=Math.min(10,due+err+nw);
   return `<main class="scr">
   <section class="hero">
-  <img class="hero-img d" src="${IMG}" alt="" style="position:absolute;top:0;right:-6px;width:176px;height:188px;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);mask-composite:intersect;pointer-events:none">
-    <img class="hero-img l" src="${IMG_L}" alt="" style="position:absolute;top:0;right:-6px;width:176px;height:188px;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 50%,transparent),linear-gradient(to top,transparent,#000 35%);mask-composite:intersect;pointer-events:none">
+  <div class="hero-bg"></div>
     <button class="theme-btn" data-a="theme" aria-label="${document.documentElement.dataset.theme==='light'?'Включить тёмную тему':'Включить светлую тему'}">${ic(document.documentElement.dataset.theme==='light'?'moon':'sun','width:18px;height:18px')}</button>
     <div style="position:relative;display:flex;flex-direction:column;gap:4px">
     <span style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">${sk?`<span class="pill">${ic('flame','width:15px;height:15px;fill:#F0A040;stroke:#F0A040')}${sk} ${pl(sk,'день','дня','дней')} подряд</span>`:''}
